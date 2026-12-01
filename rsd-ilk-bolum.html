@@ -3,924 +3,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Ringteki Son Dans | kesmislalih</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
-  --bg: #080808;
-  --text: #f2f2f2;
-  --muted: #999;
-  --accent: #a51b3d;
-  --line: #292929;
-  --panel: #111;
-  --story-font-size: 19px;
+  --bg:#080808;
+  --text:#f2f2f2;
+  --muted:#999;
+  --accent:#a51b3d;
+  --line:#292929;
+  --panel:#111;
+  --story-font-size:19px;
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Montserrat,sans-serif;
+  transition:background .2s,color .2s;
 }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Montserrat, sans-serif;
-  transition: background .2s, color .2s;
-}
-
-body.panel-open {
-  overflow: hidden;
-}
-
-button, input, textarea {
-  font-family: inherit;
-}
-
-button {
-  -webkit-tap-highlight-color: transparent;
-  cursor: pointer;
-}
-
-.page {
-  width: min(100%, 760px);
-  margin: auto;
-  padding: 30px 24px 130px;
-}
+body.panel-open{overflow:hidden}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.page{width:min(100%,760px);margin:auto;padding:30px 24px 130px}
 
 /* ÜST MENÜ */
-
-.topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  height: 65px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 0 20px;
-  background: rgba(8,8,8,.97);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-100%);
-  transition: .22s;
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:65px;
+  display:flex;align-items:center;gap:15px;padding:0 20px;
+  background:rgba(8,8,8,.97);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);opacity:0;visibility:hidden;
+  transform:translateY(-100%);transition:.22s;
 }
-
-.topbar.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+.topbar.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.topbar a{color:var(--text);text-decoration:none}
+.back-link{flex-shrink:0;font-size:29px;line-height:1}
+.topbar-title{
+  flex:1;min-width:0;font-size:14px;font-weight:800;letter-spacing:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-
-.topbar a {
-  color: var(--text);
-  text-decoration: none;
-}
-
-.back-link {
-  flex-shrink: 0;
-  font-size: 29px;
-  line-height: 1;
-}
-
-.topbar-title {
-  flex: 1;
-  min-width: 0;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.settings-button,
-.menu-button {
-  flex-shrink: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-}
-
-.settings-button {
-  color: var(--accent);
-  font: italic 700 28px Georgia, serif;
-  padding: 4px;
-}
-
-.menu-button {
-  font-size: 26px;
-  padding: 4px;
-}
+.settings-button,.menu-button{flex-shrink:0;border:0;background:transparent;color:var(--text)}
+.settings-button{color:var(--accent);font:italic 700 28px Georgia,serif;padding:4px}
+.menu-button{font-size:26px;padding:4px}
 
 /* BÖLÜM MENÜSÜ */
-
-.menu-shade {
-  position: fixed;
-  inset: 0;
-  z-index: 140;
-  background: rgba(0,0,0,.72);
-  opacity: 0;
-  visibility: hidden;
-  transition: .22s;
+.menu-shade{
+  position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.72);
+  opacity:0;visibility:hidden;transition:.22s;
 }
-
-.menu-shade.visible {
-  opacity: 1;
-  visibility: visible;
+.menu-shade.visible{opacity:1;visibility:visible}
+.chapter-menu{
+  position:fixed;top:0;right:0;bottom:0;z-index:150;
+  width:min(390px,88vw);padding:20px 22px 35px;overflow-y:auto;
+  background:#111;color:#f2f2f2;border-left:1px solid #292929;
+  transform:translateX(105%);transition:transform .25s ease;
 }
-
-.chapter-menu {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 150;
-  width: min(390px,88vw);
-  padding: 20px 22px 35px;
-  overflow-y: auto;
-  background: #111;
-  color: #f2f2f2;
-  border-left: 1px solid #292929;
-  transform: translateX(105%);
-  transition: transform .25s ease;
+.chapter-menu.open{transform:translateX(0)}
+.menu-close{
+  display:block;margin-left:auto;padding:3px 8px;background:none;
+  border:0;color:#f2f2f2;font-size:30px;
 }
-
-.chapter-menu.open {
-  transform: translateX(0);
+.menu-cover{
+  display:block;width:145px;height:205px;margin:12px auto 22px;
+  object-fit:cover;border-radius:4px;box-shadow:0 8px 25px #0009;
 }
-
-.menu-close {
-  display: block;
-  margin-left: auto;
-  padding: 3px 8px;
-  background: none;
-  border: 0;
-  color: #f2f2f2;
-  font-size: 30px;
+.menu-book-title{text-align:center;font-size:21px;font-weight:800;letter-spacing:1px;line-height:1.5}
+.menu-author{text-align:center;color:#aaa;font-size:15px;margin-top:8px}
+.menu-divider{height:1px;background:#292929;margin:35px -22px 20px}
+.menu-heading{color:#aaa;font-size:11px;letter-spacing:2px;margin:15px 0}
+.chapter-link{
+  display:block;padding:17px 12px;border-bottom:1px solid #292929;
+  color:#eee;text-decoration:none;font-size:15px;transition:.2s;
 }
-
-.menu-cover {
-  display: block;
-  width: 145px;
-  height: 205px;
-  margin: 12px auto 22px;
-  object-fit: cover;
-  border-radius: 4px;
-  box-shadow: 0 8px 25px #0009;
-}
-
-.menu-book-title {
-  text-align: center;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  line-height: 1.5;
-}
-
-.menu-author {
-  text-align: center;
-  color: #aaa;
-  font-size: 15px;
-  margin-top: 8px;
-}
-
-.menu-divider {
-  height: 1px;
-  background: #292929;
-  margin: 35px -22px 20px;
-}
-
-.menu-heading {
-  color: #aaa;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin: 15px 0;
-}
-
-.chapter-link {
-  display: block;
-  padding: 17px 12px;
-  border-bottom: 1px solid #292929;
-  color: #eee;
-  text-decoration: none;
-  font-size: 15px;
-  transition: .2s;
-}
-
-.chapter-link:hover,
-.chapter-link.active {
-  color: var(--accent);
-}
-
-.chapter-link.active {
-  background: rgba(165,27,61,.12);
-  border-left: 4px solid var(--accent);
-  padding-left: 20px;
+.chapter-link:hover,.chapter-link.active{color:var(--accent)}
+.chapter-link.active{
+  background:rgba(165,27,61,.12);border-left:4px solid var(--accent);
+  padding-left:20px;
 }
 
 /* YAZI AYARLARI */
-
-.settings-popup {
-  display: none;
-  position: fixed;
-  top: 75px;
-  right: 14px;
-  z-index: 160;
-  width: min(390px,calc(100vw - 28px));
-  padding: 22px;
-  background: #111;
-  color: #eee;
-  border: 1px solid #292929;
-  border-radius: 10px;
-  box-shadow: 0 12px 35px #0009;
+.settings-popup{
+  display:none;position:fixed;top:75px;right:14px;z-index:160;
+  width:min(390px,calc(100vw - 28px));padding:22px;
+  background:#111;color:#eee;border:1px solid #292929;
+  border-radius:10px;box-shadow:0 12px 35px #0009;
 }
-
-.settings-popup.open {
-  display: block;
-}
-
-.settings-section + .settings-section {
-  margin-top: 25px;
-}
-
-.settings-section p {
-  margin: 0 0 15px;
-  color: #aaa;
-  font-size: 13px;
-}
-
-.color-options {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 13px;
-}
-
-.color-swatch {
-  height: 55px;
-  border: 3px solid #292929;
-  border-radius: 7px;
-}
-
-.color-swatch.active {
-  border-color: var(--accent);
-}
-
-.font-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-}
-
-.font-controls button {
-  min-height: 53px;
-  background: #1d1d1d;
-  color: #eee;
-  border: 1px solid #303030;
-  border-radius: 7px;
-  font: 600 19px Montserrat,sans-serif;
+.settings-popup.open{display:block}
+.settings-section+.settings-section{margin-top:25px}
+.settings-section p{margin:0 0 15px;color:#aaa;font-size:13px}
+.color-options{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.color-swatch{height:55px;border:3px solid #292929;border-radius:7px}
+.color-swatch.active{border-color:var(--accent)}
+.font-controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.font-controls button{
+  min-height:53px;background:#1d1d1d;color:#eee;
+  border:1px solid #303030;border-radius:7px;
+  font:600 19px Montserrat,sans-serif;
 }
 
 /* KİTAP GİRİŞİ */
-
-.intro {
-  text-align: center;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 24px;
-  padding-top: 45px;
+.intro{
+  text-align:center;min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:24px;padding-top:45px;
 }
-
-.dedication {
-  font-size: clamp(17px,4.5vw,23px);
-  line-height: 1.8;
-  color: #d4d4d4;
-  font-style: italic;
-  max-width: 600px;
+.dedication{
+  font-size:clamp(17px,4.5vw,23px);line-height:1.8;color:#d4d4d4;
+  font-style:italic;max-width:600px;
 }
-
-.intro-image {
-  display: block;
-  width: 100%;
-  max-width: 520px;
-  height: auto;
-  margin: 12px auto;
-  object-fit: cover;
-}
-
-.book-title {
-  text-transform: uppercase;
-  letter-spacing: 5px;
-  line-height: 1.6;
-  font-weight: 800;
-}
-
-.book-title small {
-  display: block;
-  color: var(--accent);
-  font-size: 14px;
-  letter-spacing: 6px;
-}
-
-.book-title h1 {
-  margin: 0;
-  font-size: clamp(24px,6vw,38px);
-}
-
-.ornament {
-  color: var(--accent);
-  font-size: 17px;
-  letter-spacing: 3px;
-  line-height: 2;
-  overflow-wrap: anywhere;
-  margin: 20px 0;
-}
-
-.audio-player {
-  width: min(100%,420px);
-  margin: 10px auto;
-}
-
-.audio-player iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-}
+.intro-image{display:block;width:100%;max-width:520px;height:auto;margin:12px auto;object-fit:cover}
+.book-title{text-transform:uppercase;letter-spacing:5px;line-height:1.6;font-weight:800}
+.book-title small{display:block;color:var(--accent);font-size:14px;letter-spacing:6px}
+.book-title h1{margin:0;font-size:clamp(24px,6vw,38px)}
+.ornament{color:var(--accent);font-size:17px;letter-spacing:3px;line-height:2;overflow-wrap:anywhere;margin:20px 0}
+.audio-player{width:min(100%,420px);margin:10px auto}
+.audio-player iframe{display:block;width:100%;border:0}
 
 /* BÖLÜM BAŞLIĞI */
-
-.chapter-header {
-  text-align: center;
-  margin: 70px 0 55px;
+.chapter-header{text-align:center;margin:70px 0 55px}
+.chapter-number{color:var(--accent);font-size:14px;letter-spacing:6px;font-weight:800;margin-bottom:22px}
+.chapter-header h2{
+  font-size:clamp(23px,5.5vw,36px);font-weight:800;letter-spacing:4px;
+  line-height:1.5;text-transform:uppercase;margin:0;
 }
-
-.chapter-number {
-  color: var(--accent);
-  font-size: 14px;
-  letter-spacing: 6px;
-  font-weight: 800;
-  margin-bottom: 22px;
-}
-
-.chapter-header h2 {
-  font-size: clamp(23px,5.5vw,36px);
-  font-weight: 800;
-  letter-spacing: 4px;
-  line-height: 1.5;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.chapter-header::after {
-  content: "";
-  display: block;
-  height: 1px;
-  background: var(--line);
-  margin-top: 38px;
-}
+.chapter-header::after{content:"";display:block;height:1px;background:var(--line);margin-top:38px}
 
 /* ALINTILAR */
-
-.quote {
-  text-align: center;
-  font-size: var(--story-font-size);
-  font-style: italic;
-  line-height: 1.8;
-  margin: 55px 0 35px;
-}
-
-.quote strong {
-  font-weight: 800;
-}
+.quote{text-align:center;font-size:var(--story-font-size);font-style:italic;line-height:1.8;margin:55px 0 35px}
+.quote strong{font-weight:800}
 
 /* HİKÂYE */
-
-.story {
-  margin-top: 55px;
+.story{margin-top:55px}
+.paragraph-wrap{position:relative;padding-bottom:30px}
+.paragraph{
+  position:relative;margin:0;padding-right:43px;font-size:var(--story-font-size);
+  font-weight:500;line-height:1.95;white-space:pre-line;overflow-wrap:anywhere;
 }
-
-.paragraph-wrap {
-  position: relative;
-  padding-bottom: 30px;
-}
-
-.paragraph {
-  position: relative;
-  margin: 0;
-  padding-right: 43px;
-  font-size: var(--story-font-size);
-  font-weight: 500;
-  line-height: 1.95;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
-.paragraph.emphasis {
-  font-weight: 700;
-  font-style: italic;
-}
-
-.paragraph.selected {
-  background: rgba(165,27,61,.12);
-  border-radius: 5px;
-}
-
-.story-ornament {
-  text-align: center;
-  color: var(--accent);
-  font-size: 23px;
-  margin: 38px 0 48px;
-  letter-spacing: 4px;
-}
+.paragraph.emphasis{font-weight:700;font-style:italic}
+.paragraph.selected{background:rgba(165,27,61,.12);border-radius:5px}
+.story-ornament{text-align:center;color:var(--accent);font-size:23px;margin:38px 0 48px;letter-spacing:4px}
 
 /* PARAGRAF YORUM BUTONU */
-
-.paragraph-comment {
-  position: absolute;
-  right: 0;
-  top: 1px;
-  min-width: 35px;
-  min-height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font-size: 14px;
+.paragraph-comment{
+  position:absolute;right:0;top:1px;min-width:35px;min-height:32px;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  border:0;background:transparent;color:var(--accent);font-size:14px;
 }
-
-.paragraph-comment .comment-symbol {
-  font-size: 20px;
-}
-
-.paragraph-comment .comment-number {
-  font-size: 13px;
-}
+.paragraph-comment .comment-symbol{font-size:20px}
+.paragraph-comment .comment-number{font-size:13px}
 
 /* YORUM KARTLARI */
-
-.comment-item {
-  display: flex;
-  gap: 12px;
-  padding: 15px 0;
-  border-bottom: 1px solid #292929;
+.comment-item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid #292929}
+.comment-avatar{
+  flex-shrink:0;width:39px;height:39px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#292929;color:#ccc;font-size:15px;font-weight:700;
 }
-
-.comment-avatar {
-  flex-shrink: 0;
-  width: 39px;
-  height: 39px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #292929;
-  color: #ccc;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.comment-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.comment-user {
-  font-weight: 800;
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-
-.comment-text {
-  color: #ddd;
-  font-size: 13px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.comment-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  color: #888;
-  font-size: 11px;
-  margin-top: 9px;
-}
-
-.comment-action {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: #999;
-  font-size: 11px;
-}
-
-.comment-action.liked {
-  color: var(--accent);
-}
+.comment-body{flex:1;min-width:0}
+.comment-user{font-weight:800;font-size:13px;margin-bottom:6px}
+.comment-text{color:#ddd;font-size:13px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.comment-meta{display:flex;flex-wrap:wrap;gap:13px;color:#888;font-size:11px;margin-top:9px}
+.comment-action{border:0;padding:0;background:transparent;color:#999;font-size:11px}
+.comment-action.liked{color:var(--accent)}
 
 /* YORUM FORMU */
-
-.comment-form {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  margin-top: 20px;
+.comment-form{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+.comment-form input,.comment-form textarea{
+  width:100%;padding:12px 14px;color:#eee;background:#202020;
+  border:1px solid #393939;border-radius:8px;outline:none;font-size:13px;
 }
-
-.comment-form input,
-.comment-form textarea {
-  width: 100%;
-  padding: 12px 14px;
-  color: #eee;
-  background: #202020;
-  border: 1px solid #393939;
-  border-radius: 8px;
-  outline: none;
-  font-size: 13px;
+.comment-form textarea{min-height:85px;resize:vertical}
+.comment-form button{
+  align-self:flex-end;padding:11px 20px;border:0;border-radius:25px;
+  background:var(--accent);color:white;
 }
+.comment-form button:disabled{opacity:.55;cursor:wait}
+.comment-status{color:#aaa;font-size:11px;min-height:15px}
 
-.comment-form textarea {
-  min-height: 85px;
-  resize: vertical;
+/* YORUM PANELİ */
+.panel-shade{
+  position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.75);
+  opacity:0;visibility:hidden;transition:.25s;
 }
-
-.comment-form button {
-  align-self: flex-end;
-  padding: 11px 20px;
-  border: 0;
-  border-radius: 25px;
-  background: var(--accent);
-  color: white;
+.panel-shade.open{opacity:1;visibility:visible}
+.comment-panel{
+  position:fixed;top:0;right:0;bottom:0;z-index:310;
+  width:min(650px,100%);background:#101010;color:#eee;
+  border-left:1px solid #303030;transform:translateX(105%);
+  transition:transform .3s ease;display:flex;flex-direction:column;
 }
-
-.comment-status {
-  color: #aaa;
-  font-size: 11px;
-  min-height: 15px;
+.comment-panel.open{transform:translateX(0)}
+.panel-header{
+  flex-shrink:0;min-height:72px;display:flex;align-items:center;
+  justify-content:space-between;padding:15px 22px;border-bottom:1px solid #292929;
 }
-
-/* SAĞDAN AÇILAN YORUM EKRANI */
-
-.panel-shade {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  background: rgba(0,0,0,.75);
-  opacity: 0;
-  visibility: hidden;
-  transition: .25s;
+.panel-title{font-size:14px;font-weight:800;letter-spacing:1.5px}
+.panel-close{width:40px;height:40px;border:0;background:transparent;color:#eee;font-size:32px;line-height:1}
+.panel-content{flex:1;overflow-y:auto;padding:24px}
+.panel-quote{
+  padding:18px;margin-bottom:25px;background:rgba(165,27,61,.09);
+  border-left:3px solid var(--accent);color:#ddd;font-size:14px;
+  line-height:1.9;white-space:pre-wrap;
 }
-
-.panel-shade.open {
-  opacity: 1;
-  visibility: visible;
+.panel-section-title{font-size:11px;color:#aaa;letter-spacing:2px;margin:25px 0 10px}
+.panel-comment-list{display:flex;flex-direction:column}
+.panel-empty{color:#888;font-size:13px;padding:20px 0}
+.reply-box{display:none;margin-top:10px;gap:7px}
+.reply-box.open{display:flex}
+.reply-box input{
+  flex:1;min-width:0;padding:9px 12px;background:#202020;color:#eee;
+  border:1px solid #393939;border-radius:20px;outline:none;
 }
-
-.comment-panel {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 310;
-  width: min(650px,100%);
-  background: #101010;
-  color: #eee;
-  border-left: 1px solid #303030;
-  transform: translateX(105%);
-  transition: transform .3s ease;
-  display: flex;
-  flex-direction: column;
-}
-
-.comment-panel.open {
-  transform: translateX(0);
-}
-
-.panel-header {
-  flex-shrink: 0;
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px 22px;
-  border-bottom: 1px solid #292929;
-}
-
-.panel-title {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.panel-close {
-  width: 40px;
-  height: 40px;
-  border: 0;
-  background: transparent;
-  color: #eee;
-  font-size: 32px;
-  line-height: 1;
-}
-
-.panel-content {
-  flex: 1;
-  overflow-y: auto;
-  padding: 24px;
-}
-
-.panel-quote {
-  padding: 18px;
-  margin-bottom: 25px;
-  background: rgba(165,27,61,.09);
-  border-left: 3px solid var(--accent);
-  color: #ddd;
-  font-size: 14px;
-  line-height: 1.9;
-  white-space: pre-wrap;
-}
-
-.panel-section-title {
-  font-size: 11px;
-  color: #aaa;
-  letter-spacing: 2px;
-  margin: 25px 0 10px;
-}
-
-.panel-comment-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.panel-empty {
-  color: #888;
-  font-size: 13px;
-  padding: 20px 0;
-}
-
-.reply-box {
-  display: none;
-  margin-top: 10px;
-  gap: 7px;
-}
-
-.reply-box.open {
-  display: flex;
-}
-
-.reply-box input {
-  flex: 1;
-  min-width: 0;
-  padding: 9px 12px;
-  background: #202020;
-  color: #eee;
-  border: 1px solid #393939;
-  border-radius: 20px;
-  outline: none;
-}
-
-.reply-box button {
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-}
+.reply-box button{border:0;background:transparent;color:var(--accent)}
 
 /* ALT ÇUBUK */
-
-.reader-actions {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 110;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
-  background: rgba(8,8,8,.98);
-  border-top: 1px solid var(--line);
+.reader-actions{
+  position:fixed;left:0;right:0;bottom:0;z-index:110;
+  display:flex;justify-content:space-around;align-items:center;
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(8,8,8,.98);border-top:1px solid var(--line);
 }
-
-.reader-action {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 58px;
-  min-height: 48px;
-  padding: 3px 8px;
-  border: 0;
-  background: transparent;
-  color: #bbb;
-  font-size: 10px;
-  transition: color .2s, transform .2s;
+.reader-action{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-width:58px;min-height:48px;padding:3px 8px;
+  border:0;background:transparent;color:#bbb;font-size:10px;
+  transition:color .2s,transform .2s;
 }
-
-.reader-action:active {
-  transform: scale(.92);
-}
-
-.reader-action .action-icon {
-  font-size: 26px;
-  line-height: 1.2;
-  color: var(--accent);
-}
-
-.reader-action.active {
-  color: var(--accent);
-}
-
-/* OY BUTONU */
-
-.vote-action {
-  min-width: 70px;
-}
-
-.vote-action .action-icon {
-  font-size: 35px;
-}
-
-.vote-action .vote-total {
-  font-size: 11px;
-  color: #ddd;
-  font-weight: 700;
-}
+.reader-action:active{transform:scale(.92)}
+.reader-action .action-icon{font-size:26px;line-height:1.2;color:var(--accent)}
+.reader-action.active{color:var(--accent)}
+.vote-action{min-width:70px}
+.vote-action .action-icon{font-size:35px}
+.vote-action .vote-total{font-size:11px;color:#ddd;font-weight:700}
 
 /* OKUMA İLERLEMESİ */
-
-.reader-progress {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 75px;
-  z-index: 100;
-  padding: 12px 20px 15px;
-  background: rgba(8,8,8,.97);
-  border-top: 1px solid var(--line);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(100%);
-  transition: .22s;
+.reader-progress{
+  position:fixed;left:0;right:0;bottom:75px;z-index:100;
+  padding:12px 20px 15px;background:rgba(8,8,8,.97);
+  border-top:1px solid var(--line);opacity:0;visibility:hidden;
+  transform:translateY(100%);transition:.22s;
 }
-
-.reader-progress.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--muted);
-  font-size: 11px;
-  margin-bottom: 9px;
-}
-
-.progress-info strong {
-  color: var(--text);
-}
-
-#progressSlider {
-  display: block;
-  width: 100%;
-  height: 5px;
-  margin: 0;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
-
-.progress-buttons {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 11px;
-}
-
-.progress-buttons button {
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: 12px;
-  padding: 5px;
-}
-
-.progress-buttons button:disabled {
-  opacity: .3;
-}
-
-.progress-buttons span {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.resume-reading {
-  display: block;
-  margin: 15px auto;
-  padding: 12px 18px;
-  color: #fff;
-  background: var(--accent);
-  border: 0;
-  border-radius: 25px;
-}
+.reader-progress.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.progress-info{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin-bottom:9px}
+.progress-info strong{color:var(--text)}
+#progressSlider{display:block;width:100%;height:5px;margin:0;accent-color:var(--accent);cursor:pointer}
+.progress-buttons{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:11px}
+.progress-buttons button{border:0;background:transparent;color:var(--text);font-size:12px;padding:5px}
+.progress-buttons button:disabled{opacity:.3}
+.progress-buttons span{font-size:11px;color:var(--muted)}
+.resume-reading{display:block;margin:15px auto;padding:12px 18px;color:#fff;background:var(--accent);border:0;border-radius:25px}
 
 /* KOPYALAMA ÖNLEMLERİ */
-
-body,
-.story,
-.chapter-header,
-.quote {
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.comment-panel,
-.comment-panel *,
-.chapter-panel,
-.chapter-panel * {
-  -webkit-user-select: text;
-  user-select: text;
-}
+body,.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
+.comment-panel,.comment-panel *{-webkit-user-select:text;user-select:text}
 
 /* MOBİL */
-
-@media(max-width:480px) {
-  .page {
-    padding: 24px 22px 125px;
-  }
-
-  .topbar {
-    gap: 10px;
-    padding: 0 14px;
-  }
-
-  .topbar-title {
-    font-size: 13px;
-  }
-
-  .paragraph {
-    padding-right: 38px;
-  }
-
-  .paragraph-wrap {
-    padding-bottom: 27px;
-  }
-
-  .settings-popup {
-    top: 68px;
-    padding: 20px 17px;
-  }
-
-  .color-options {
-    gap: 10px;
-  }
-
-  .color-swatch {
-    height: 52px;
-  }
-
-  .menu-cover {
-    width: 135px;
-    height: 190px;
-  }
-
-  .reader-progress {
-    bottom: 75px;
-  }
-
-  .panel-header {
-    min-height: 65px;
-  }
-
-  .panel-content {
-    padding: 18px;
-  }
-
-  .reader-action {
-    min-width: 48px;
-  }
+@media(max-width:480px){
+  .page{padding:24px 22px 125px}
+  .topbar{gap:10px;padding:0 14px}
+  .topbar-title{font-size:13px}
+  .paragraph{padding-right:38px}
+  .paragraph-wrap{padding-bottom:27px}
+  .settings-popup{top:68px;padding:20px 17px}
+  .color-options{gap:10px}
+  .color-swatch{height:52px}
+  .menu-cover{width:135px;height:190px}
+  .reader-progress{bottom:75px}
+  .panel-header{min-height:65px}
+  .panel-content{padding:18px}
+  .reader-action{min-width:48px}
 }
 </style>
 </head>
@@ -928,187 +281,81 @@ body,
 
 <nav class="topbar" id="topbar">
   <a href="ringteki-son-dans.html" class="back-link">←</a>
-
-  <a href="ringteki-son-dans.html" class="topbar-title">
-    RİNGTEKİ SON DANS
-  </a>
-
-  <button class="settings-button" id="settingsButton" type="button">
-    Aa
-  </button>
-
-  <button class="menu-button" id="menuButton" type="button">
-    ☷
-  </button>
+  <a href="ringteki-son-dans.html" class="topbar-title">RİNGTEKİ SON DANS</a>
+  <button class="settings-button" id="settingsButton" type="button">Aa</button>
+  <button class="menu-button" id="menuButton" type="button">☷</button>
 </nav>
 
 <div class="menu-shade" id="menuShade"></div>
 
 <nav class="chapter-menu" id="chapterMenu">
-
   <button class="menu-close" id="menuClose" type="button">×</button>
-
-  <img
-    class="menu-cover"
-    src="giris-gorsel.png"
-    alt="Ringteki Son Dans kitap kapağı"
-  >
-
+  <img class="menu-cover" src="giris-gorsel.png" alt="Ringteki Son Dans kitap kapağı">
   <div class="menu-book-title">RİNGTEKİ SON DANS</div>
   <div class="menu-author">kesmislalih</div>
-
   <div class="menu-divider"></div>
-
   <div class="menu-heading">BÖLÜMLER</div>
-
   <div id="chapterList">
-    <a href="#chapter-0" class="chapter-link active">
-      0. BÖLÜM
-    </a>
+    <a href="#chapter-0" class="chapter-link active">0. BÖLÜM</a>
   </div>
-
 </nav>
 
-<!-- YAZI AYARLARI -->
-
 <div class="settings-popup" id="settingsPopup">
-
   <div class="settings-section">
     <p>Sayfa rengi</p>
-
     <div class="color-options">
-
-      <button
-        class="color-swatch"
-        data-bg="#ffffff"
-        data-text="#222222"
-        style="background:#fff"
-        type="button">
-      </button>
-
-      <button
-        class="color-swatch active"
-        data-bg="#080808"
-        data-text="#f2f2f2"
-        style="background:#080808"
-        type="button">
-      </button>
-
-      <button
-        class="color-swatch"
-        data-bg="#f4ead5"
-        data-text="#332b22"
-        style="background:#f4ead5"
-        type="button">
-      </button>
-
+      <button class="color-swatch" data-bg="#ffffff" data-text="#222222" style="background:#fff" type="button" aria-label="Beyaz tema"></button>
+      <button class="color-swatch active" data-bg="#080808" data-text="#f2f2f2" style="background:#080808" type="button" aria-label="Koyu tema"></button>
+      <button class="color-swatch" data-bg="#f4ead5" data-text="#332b22" style="background:#f4ead5" type="button" aria-label="Krem tema"></button>
     </div>
   </div>
-
   <div class="settings-section">
     <p>Yazı boyutu</p>
-
     <div class="font-controls">
       <button id="fontDecrease" type="button">Aa−</button>
       <button id="fontIncrease" type="button">Aa+</button>
     </div>
   </div>
-
 </div>
 
-<!-- ANA SAYFA -->
-
 <main class="page">
-
-  <!-- KİTAP GİRİŞİ -->
-
   <section class="intro">
-
-    <p class="dedication">
-      Küçükken gözlerini kapayınca oyuncaklarının uyanacağını sananlara...
-    </p>
-
-    <img
-      class="intro-image"
-      src="giris-gorsel.png"
-      alt="Ringteki Son Dans"
-    >
-
+    <p class="dedication">Küçükken gözlerini kapayınca oyuncaklarının uyanacağını sananlara...</p>
+    <img class="intro-image" src="giris-gorsel.png" alt="Ringteki Son Dans">
     <div class="book-title">
       <small>RİNGTEKİ</small>
       <h1>Ringteki Son Dans</h1>
     </div>
-
-    <div class="ornament">
-      ๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑
-    </div>
-
+    <div class="ornament">๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑</div>
     <div class="audio-player">
-      <iframe
-        src="https://open.spotify.com/embed/track/7abpmGpF7PGep2rDU68GBR?utm_source=generator"
-        height="152"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-        title="Spotify müzik oynatıcı">
-      </iframe>
+      <iframe src="https://open.spotify.com/embed/track/7abpmGpF7PGep2rDU68GBR?utm_source=generator"
+        height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy" title="Spotify müzik oynatıcı"></iframe>
     </div>
-
   </section>
 
-  <!-- SIFIRINCI BÖLÜM -->
-
   <section class="chapter" id="chapter-0">
-
     <header class="chapter-header">
-
-      <div class="chapter-number">
-        SIFIRINCI BÖLÜM
-      </div>
-
+      <div class="chapter-number">SIFIRINCI BÖLÜM</div>
       <h2>RİNGTEKİ SON DANS</h2>
-
     </header>
 
-    <blockquote class="quote">
-      <strong>
-        <em>
-          ❝Gök gürleyecek kalbini incitecekti.
-          Paramparça olan kalbinin düzelmesi bir çocuğun
-          tatlı kıkırtısında yeniden hayat bulacaktı.❞
-        </em>
-      </strong>
-    </blockquote>
+    <blockquote class="quote"><strong><em>❝Gök gürleyecek kalbini incitecekti.
+    Paramparça olan kalbinin düzelmesi bir çocuğun tatlı kıkırtısında yeniden hayat bulacaktı.❞</em></strong></blockquote>
 
-    <blockquote class="quote">
-      <strong>
-        Bir karanlık, iki kurşun.
-        <br>
-        Binbir acı, iki yetim.
-      </strong>
-    </blockquote>
+    <blockquote class="quote"><strong>Bir karanlık, iki kurşun.<br>Binbir acı, iki yetim.</strong></blockquote>
 
-    <blockquote class="quote">
-      <strong>
-        <em>
-          Sihirli değneğin ucu müzik kutusunda usul usul dönen
-          balerinin üzerinde durdu. Ardından boksör bebeğin
-          omzuna dokundu. Gözleri acıtan bir ışık ardından
-          soluk renklerin yerine gelmesi bir mucizeydi.
-          Belki de kabul edilen büyü...
-        </em>
-      </strong>
-    </blockquote>
+    <blockquote class="quote"><strong><em>Sihirli değneğin ucu müzik kutusunda usul usul dönen balerinin üzerinde durdu.
+    Ardından boksör bebeğin omzuna dokundu. Gözleri acıtan bir ışık ardından soluk renklerin yerine gelmesi bir mucizeydi.
+    Belki de kabul edilen büyü...</em></strong></blockquote>
 
-    <!-- HİKÂYE METNİ TEK BİR ALANDA -->
+  <div class="story" id="storyContent">
 
-    <div class="story" id="storyContent">
-
-    
 <p class="paragraph">Masallar gerçekti, dünyalar apayrıydı. Her masal her dünyada gerçekleşmezdi. Sihirli peri tozları, süpürgesiyle uçan cadılar, özel güce sahip kahramanlar bir hayalden ibaretti. Onlar yalnızca hayal dünyasına aitti. Gerçek olan tek şey hayal kırıklığından başka bir şey değildi.</p>
 
 <p class="paragraph">Aşk vardı bir de. Masalların gerçekleşme imkânıyla aynı masada oturan. O da masallar gibi gerçeklik dışı, hayal kırıklığından oluşan bir boşluktu.</p>
 
-<p class="paragraph">Ben bu masalın müzik kutusunda sadece etrafında dönmeye mahûm edilmiş baleriniydim. Beni tanımlayan süslü sözcükler, tabirler veya vasıflar yoktu. Yalnızca başkaları tarafından tek bir düğmeyle hayatı şekillendirilen oyuncak bir bebektim.</p>
+<p class="paragraph">Ben bu masalın müzik kutusunda sadece etrafında dönmeye mahkûm edilmiş baleriniydim. Beni tanımlayan süslü sözcükler, tabirler veya vasıflar yoktu. Yalnızca başkaları tarafından tek bir düğmeyle hayatı şekillendirilen oyuncak bir bebektim.</p>
 
 <p class="paragraph">Üzerimde bir ağırlık hissediyordum. Yük olarak değil, bedensel bir ağırlık. Göz kapaklarımı bile açmakta zorlanıyordum. Neler oluyordu?</p>
 
@@ -1138,7 +385,7 @@ body,
 
 <p class="paragraph">Elçiler... Tabii ya! Onlar bizi seçmişti. Gözlerimi ona kenetlediğimde yüzümde ciddi bir ifade vardı. "Yok, ben hologramım. Birazdan gideceğim! Yanına başka biri gelecek."</p>
 
-<p class="paragraph">Büyük bir rahatlamayla "Heh, iyi o zaman. Çekilmezdin yoksa. İyi oldu bu." Dedi.</p>
+<p class="paragraph">Büyük bir rahatlamayla "Heh, iyi o zaman. Çekilmezdin yoksa. İyi oldu bu." dedi.</p>
 
 <p class="paragraph">Bale ayakkabılarıyla kapattığım ayağımı sanki bale yapıyorcasına kaldırıp sertçe karnına geçirdim. "Bunun da ne kadarı hologram, ona sen karar verirsin!"</p>
 
@@ -1176,7 +423,7 @@ body,
 
 <p class="paragraph">"Arkada kal, çok gürültülü yürüyorsun," dedi fısıltıyla.</p>
 
-<p class="paragraph">Gözlerimi belerttim. Ben mi gürültülü yürüyordum? Sırtına sert ama sessiz bir yumruk geçirdim. "Balerin olan benim salak! Parmak ucumla yürüyorum. Nasıl sesli olabilirim?" Kısık sesle ona kızdığımda birşeyler homurdandı.</p>
+<p class="paragraph">Gözlerimi belerttim. Ben mi gürültülü yürüyordum? Sırtına sert ama sessiz bir yumruk geçirdim. "Balerin olan benim salak! Parmak ucumla yürüyorum. Nasıl sesli olabilirim?" Kısık sesle ona kızdığımda bir şeyler homurdandı.</p>
 
 <p class="paragraph">O önden sessizce yürüyüp merdivenlere çıkmaya başladı. Ben de parmak ucumla yürüyerek arkasında yer aldım. Başını kaldırıp yukarıdan gelen boğuk sesleri anlamaya çalıştı.</p>
 
@@ -1200,7 +447,7 @@ body,
 
 <p class="paragraph">Kısa bir an bana dönüp çatık kaşların altından baktı. Ne? Dercesine başımı salladığımda parmağını dudağına getirdi. Bu yaptığıyla gözlerimi devirdiğimde önüne döndü. Birkaç dakika daha içeriyi izleyip "Lavinia," diye mırıldandığında "Hı?" diyerek karşılık verdim.</p>
 
-<p class="paragraph">"İçerde dört tane adam var."</p>
+<p class="paragraph">"İçeride dört tane adam var."</p>
 
 <p class="paragraph">Anlatmak istediğini anlamayarak kafa karışıklığı ile ona baktım. "Sen boksörsün, hepsini dövebilirsin."</p>
 
@@ -1214,18 +461,17 @@ body,
 
 <p class="paragraph">Telaşla Arel'e baktığımda beni hemen arkasına aldı. Beni azarlamayı sonraya bırakarak önüme siper oldu. Kapının eşiğinde saklanarak adamların çıkmasını bekliyorduk. "Kim var orada, dedim!"</p>
 
-<p class="paragraph">Adım sesleri git gide yaklaşırken beni tamamen arkasına aldı. İstemsizce nefesimi tutarken kapının yakınlarında siyah ayakkabılar kadrajımıza girince dizlerimin titrediğini hissettim. Bu refleksimle hareket edeceğimi sanmış olmalı ki "Bekle," diye mırıldandı. Sakinleşmek adına derin ama sessiz nefesler almaya başladım.</p>
+<p class="paragraph">Adım sesleri gitgide yaklaşırken beni tamamen arkasına aldı. İstemsizce nefesimi tutarken kapının yakınlarında siyah ayakkabılar kadrajımıza girince dizlerimin titrediğini hissettim. Bu refleksimle hareket edeceğimi sanmış olmalı ki "Bekle," diye mırıldandı. Sakinleşmek adına derin ama sessiz nefesler almaya başladım.</p>
 
-<p class="paragraph">Adam kapıdan dışarı çıktığında etrafını kontrol ettiği an Arel adamın yakasından kavrayıp kendine çekti. Esmer, kahve gözlü adamın ağzını kapatıp boştaki elini kafasına, adamın dudağının üzerindeki elini çenesinin altına getirdi. Çevik hareketlerle ki elini farklı yöne çevirip adamın boynunu kırdı. Adamın dudaklarından ince ama acı bir inleme sesi geldiğinde adamı bıraktı. Adam yere düştüğünde içeriden "Bekir?" Diye bir ses duyuldu.</p>
+<p class="paragraph">Adam kapıdan dışarı çıktığında etrafını kontrol ettiği an Arel adamın yakasından kavrayıp kendine çekti. Esmer, kahve gözlü adamın ağzını kapatıp boştaki elini kafasına, adamın dudağının üzerindeki elini çenesinin altına getirdi. Çevik hareketlerle elini farklı yöne çevirdi. Adamı etkisiz hâle getirip bıraktığında yere düştü. Adam yere düştüğünde içeriden "Bekir?" diye bir ses duyuldu.</p>
 
 <p class="paragraph">"Kaldı üç." diye mırıldandığında yerde yatan adama korkuyla bakıp yutkundum. Korkunç görünüyordu, ikisi de.</p>
 
 <p class="paragraph">Ona olan değişik bakışlarımı görmüş olmalı ki boğazını temizleyip gözlerini kaçırdı. Nefes hızını ayarlayıp tekrar çevirdi bakışlarını. "Ben içeri gireceğim, sen buradan hiçbir yere ayrılmayacaksın. Hatta benim sesim kesildiğinde veya Lavinia diye bağırdığımda dön arkanı ve kaç."</p>
 
-<p class="paragraph">İtiraz istemeyen sesini duyduğumda çenemi dikleştirdim. "Senin burada ölmene göz yumacağımı mı sanıyorsun?" dediğimde güldü. Acı bir gülüştü. "Sanki daha önce öldürmemiş gibi diyor ya bir de," Mırıldanarak söylediklerini duymadığımı sandı. Anlamlandıramadığım bazı şeylerden dolayı "O ne demek?" dedim merakla.</p>
+<p class="paragraph">İtiraz istemeyen sesini duyduğumda çenemi dikleştirdim. "Senin burada ölmene göz yumacağımı mı sanıyorsun?" dediğimde güldü. Acı bir gülüştü. "Sanki daha önce öldürmemiş gibi diyor ya bir de," mırıldanarak söylediklerini duymadığımı sandı. Anlamlandıramadığım bazı şeylerden dolayı "O ne demek?" dedim merakla.</p>
 
 <p class="paragraph">"Boşversene," dedi bu sefer umursamazlıkla. Başını içeri uzatıp girmeye kalkışacakken şortunun lastiğinden tuttum.</p>
-
 <p class="paragraph">Üst tarafına hiçbir şey giymemişti. Üzeri çıplaktı. Onu durdurabilmek için şortundan tutmak zorunda kalmıştım.</p>
 
 <p class="paragraph">"Sen manyak mısın?" Bana baktığında şortunu tutup çekmemin şaşkınlığıyla sormuştu bunu. "Aklındakilere beni alet etme, aptal balerin."</p>
@@ -1251,6 +497,7 @@ body,
 <p class="paragraph">"Defol git şimdi nereye gidiyorsan, bana ne!"</p>
 
 <p class="paragraph">Bana arkasını dönüp bu sefer gerçekten içeri girdiğinde stresten dudaklarımı yemeye başladım. Çünkü ardından kapıyı kapatmıştı. İki adım gerileyerek kulağımı duvara yaslayıp içerideki sesleri dinlemeye çalıştım.</p>
+
 <p class="paragraph">Boğuk sesler harici hiçbir şey duymazken kafamı yasladığım duvarın oradan kapısı kapalı o gizemli odayı hatırladım. Odağım o odaya kaydığında engel olamadığım dürtüyle oraya gitme isteği ile tutuştum.</p>
 
 <p class="paragraph">Kulağımı usulca duvardan ayırdım. O kapıyla bakışırken içimi yiyip bitiren sorular beni deli ediyordu. Oraya hemen bakıp gelsem bir şey olmazdı değil mi?</p>
@@ -1265,9 +512,9 @@ body,
 
 <p class="paragraph">Hızlı düşünmem gerekiyordu. Buraya geldiğimden beri dikkatimi çeken koridorun sonunda bulunan demir sopaya doğru koştum. Sopayı elime aldığım gibi küçücük aralıktaki kapıdan içeri bakmaya başladım.</p>
 
-<p class="paragraph">Yerde yüzü tanınmayacak hale gelmiş bir adam görüyordum. Onu büyük ihtimalle Arel bu hale getirmişti. Fakat neredeyse Arel'in cüssesindeki iki adama gücü yetmemişti. Adamlar şu anda Arel'i yerde kan kustura kustura tekmeliyordu. Ona ne kadar kinli de olsam buradan kaçıp canımı kurtarmayı kendime yakıştıramadım. Aramızda bir günlük ateşkesin mahsuru olmazdı.</p>
+<p class="paragraph">Yerde yüzü tanınmayacak hâle gelmiş bir adam görüyordum. Onu büyük ihtimalle Arel bu hâle getirmişti. Fakat neredeyse Arel'in cüssesindeki iki adama gücü yetmemişti. Adamlar şu anda Arel'i yerde tekmeliyordu. Ona ne kadar kinli de olsam buradan kaçıp canımı kurtarmayı kendime yakıştıramadım. Aramızda bir günlük ateşkesin mahsuru olmazdı.</p>
 
-<p class="paragraph">Kapıyı en sessiz biçimde açmaya başladım. Hafif araklı kapının arasından içeri süzüldüm. Adamların arkası bana dönük olduğundan dolayı benim geldiğimi fark etmemişlerdi. Kumral adama yavaş yavaş yaklaşırken parmak uçlarımla yürümeye özen gösteriyordum.</p>
+<p class="paragraph">Kapıyı en sessiz biçimde açmaya başladım. Hafif aralık kapının arasından içeri süzüldüm. Adamların arkası bana dönük olduğundan dolayı benim geldiğimi fark etmemişlerdi. Kumral adama yavaş yavaş yaklaşırken parmak uçlarımla yürümeye özen gösteriyordum.</p>
 
 <p class="paragraph">Adamla aramda yaklaşık bir metreden az bir mesafe kalınca durdum. Demir sopayı bilerek yere hafifçe sürttüm. Eğer ona vurmaya devam ederlerse Dünya'daki işimiz başlamadan sona erecekti.</p>
 
@@ -1277,19 +524,19 @@ body,
 
 <p class="paragraph">Fakat ben dövüş yerine dans ederek düşmanımı alt ederdim. Şu an aynen onu yapacaktım. Dudaklarımdan Danella Sandoval'ın Tuesday şarkısı mırıldanarak dökülmeye başladı.</p>
 
-<p class="paragraph">Demir sopayı kaldırdığım gibi adamın karnına indirdim. Adam acıyla inleyerek geriye sarsak adımlarla gittiğinde demir sopayı iki elimle alıp yukarı kaldırdım. Bedenimi kıvırırken başımı sola doğru savurunca sarı saçlarım da yoğunlukla sol tarafa toplandı. Bacağımı bale yapıyormuşçasına yukarı kaldırıp arkama sertçe çarptım. Böylelikle arkamdan beni etkisiz hale getirmeyi planlayan adamın planını suya düşürmüş oldum.</p>
+<p class="paragraph">Demir sopayı kaldırdığım gibi adamın karnına indirdim. Adam acıyla inleyerek geriye sarsak adımlarla gittiğinde demir sopayı iki elimle alıp yukarı kaldırdım. Bedenimi kıvırırken başımı sola doğru savurunca sarı saçlarım da yoğunlukla sol tarafa toplandı. Bacağımı bale yapıyormuşçasına yukarı kaldırıp arkama sertçe çarptım. Böylelikle arkamdan beni etkisiz hâle getirmeyi planlayan adamın planını suya düşürmüş oldum.</p>
 
-<p class="paragraph">İlgim arakadaki adamda olduğundan karnıma yediğim yumruğu yeni fark ettim. Onu idrak edip toparlamama izin bile vermeden ikinci yumruğu yüzüme savurmak gibi bir hata yaptı. Başımı yana çekerek yanağıma atmasını engelledim. Ama o yumruk kulağıma sert bir darbe olarak ulaştı bana. Kulağım uğuldarken elimde sıkıca tuttuğum demir sopayı kaldırıp yüzüne indirdim.</p>
+<p class="paragraph">İlgim arkadaki adamda olduğundan karnıma yediğim yumruğu yeni fark ettim. Onu idrak edip toparlamama izin bile vermeden ikinci yumruğu yüzüme savurmak gibi bir hata yaptı. Başımı yana çekerek yanağıma atmasını engelledim. Ama o yumruk kulağıma sert bir darbe olarak ulaştı bana. Kulağım uğuldarken elimde sıkıca tuttuğum demir sopayı kaldırıp yüzüne indirdim.</p>
 
 <p class="paragraph">Acıyla inlediğinde yüz kaslarının gerildiğini gördüm. Yüzünde indirdiğim sopanın şimdiden kızarmış dokuyu görebiliyordum. "Kaltak!" diye kanlı tükürükleriyle bağırdığında yüzümü buruşturdum. İğrenç görünüyordu.</p>
 
-<p class="paragraph">Söylediğim şarkıya devam ederek adamın yüzüne bir tane de sert bir tekme indirip onu yarı baygın hale getirdim. Şimdilik ayağıma bağ olmayacaktı. Diğer adama baktığımda elindeki silahın mermisini yeniliyordu. Hızlı bir atakta bulunarak ona ilerledim.</p>
+<p class="paragraph">Söylediğim şarkıya devam ederek adamın yüzüne bir tane de sert bir tekme indirip onu yarı baygın hâle getirdim. Şimdilik ayağıma bağ olmayacaktı. Diğer adama baktığımda elindeki silahın mermisini yeniliyordu. Hızlı bir atakta bulunarak ona ilerledim.</p>
 
 <p class="paragraph">Adamın elindeki silahı almak için etrafımda dönmeye başladım. Bale yaparken hızla onun etrafında dolandım. Bu hareketim onun başını döndürmüştü. Etrafımda dönmeye devam ederken çevik hareketlerle elindeki silahı ondan alıp ikimize uzak bir yere fırlattım.</p>
 
 <p class="paragraph">Silahı fırlattıktan sonra durdum. Dengemi düzene sokmak için on-on beş saniye hareketsiz durmaya çalıştım. Ama alçak adam bunu fırsat bilerek elimdeki demir sopayı alarak beni rutubetli duvara sertçe çarpıp elindeki demir sopayı göğsüme doğrulttu.</p>
 
-<p class="paragraph">Demir sopayla elbisemin açıkta bıraktığı dekolteme bastırdığından demirin soğunu iliklerime kadar hissediyordum. Karşımda nefeslenirken baş dönmesinin bitmesini bekliyordu.</p>
+<p class="paragraph">Demir sopayla elbisemin açıkta bıraktığı dekolteme bastırdığından demirin soğuğunu iliklerime kadar hissediyordum. Karşımda nefeslenirken baş dönmesinin bitmesini bekliyordu.</p>
 
 <p class="paragraph">Nihayetinde kendini toparladığında "Küçücük bir şey için şekilden şekle girdik iki adam." dedi. Bunu kendine söylemişti.</p>
 
@@ -1301,15 +548,15 @@ body,
 
 <p class="paragraph">Yere düşen demir sopama tekrar kavuştuğumda az önce bana yaptığı gibi göğsüne doğrulttum sopayı. "Ne diyorduk?" dedim. Biraz düşünür gibi yapıp yüzü acıyla kasılan adama döndü gözlerim. "Küçük şeyleri küçümsememeyi öğrenirsin sanırım bundan sonra."</p>
 
-<p class="paragraph">Sopayla nabzının oraya vurduğumda kısa süreliğine bayılttım onu da. Biz buradan çıktıktan sonra ölmeden çıkabilsinler diye. Demir sopa hala elimdeyken yerde bana baygın numarası yapan baş düşmanıma doğru ilerledim. Egosunu dindirmenin yolunu ne zaman bulacaktım?</p>
+<p class="paragraph">Sopayla nabzının oraya vurduğumda kısa süreliğine bayılttım onu da. Biz buradan çıktıktan sonra ölmeden çıkabilsinler diye. Demir sopa hâlâ elimdeyken yerde bana baygın numarası yapan baş düşmanıma doğru ilerledim. Egosunu dindirmenin yolunu ne zaman bulacaktım?</p>
 
 <p class="paragraph">Adamları yere serdiğimde yerde baygın numarası yapan Arel'e döndüm. Fark etmediğimi mi sanıyordu? Gözleri hafifçe aralıklıydı. Beni oradan izliyordu. Elimdeki demir sopayı çenesinin altına getirip "Uyan lan!" diye bağırdım çenesine sürterek.</p>
 
 <p class="paragraph">Gözlerini yavaşça açarak bana baktı. Yüzündeki kanlar iyi dayak yediğini gösteriyordu. Kaşlarını hafifçe çatıp "Cehenneme mi gidiyorum lan ben?" Kendi kendine konuşup bana döndü. Beni görünce cin çarpmış gibi gözleri büyüdü. "Hassiktir! Bu da Azrail! Lan bir de bizim aptal balerinin kılığına girmiş. Kanlı kanlı..."</p>
 
-      <p class="paragraph">Yutkunarak bana baktığında "Azrail Lavinia balerini?" diye garip bir cümle kurdu. Yüzüm istemsizce buruşuğunda ona bir oyun oynama isteğiyle tutuştum. Sopa hâlâ çenesinin altındayken "Hı?" diye karşılık verdim ona.</p>
+<p class="paragraph">Yutkunarak bana baktığında "Azrail Lavinia balerini?" diye garip bir cümle kurdu. Yüzüm istemsizce buruştuğunda ona bir oyun oynama isteğiyle tutuştum. Sopa hâlâ çenesinin altındayken "Hı?" diye karşılık verdim ona.</p>
 
-<p class="paragraph">Sesimi duyduğunda bembeyaz yüzü hâlâ dikkat çekiyordu. Ama benim sesimle yüzünde rahatlama ifadesi oluştu. "Lavina?" Sesi heyecanla çıktığında benim yüzümü izledi. Başını hafifçe sola eğerek hiç beklemediğim bir soru yöneltti. "Ölüm meleğini öpersek çarpılır mıyız?" Sesi mayışmış bir tonda çıkınca gözlerini kırpıştırarak baktı bana. Dudağının köşesi kıvrılmış bir haldeydi, sorusuna cevap bekliyordu.</p>
+<p class="paragraph">Sesimi duyduğunda bembeyaz yüzü hâlâ dikkat çekiyordu. Ama benim sesimle yüzünde rahatlama ifadesi oluştu. "Lavina?" Sesi heyecanla çıktığında benim yüzümü izledi. Başını hafifçe sola eğerek hiç beklemediğim bir soru yöneltti. "Ölüm meleğini öpersek çarpılır mıyız?" Sesi mayışmış bir tonda çıkınca gözlerini kırpıştırarak baktı bana. Dudağının köşesi kıvrılmış bir hâldeydi, sorusuna cevap bekliyordu.</p>
 
 <p class="paragraph">Çenemi dikleştirip kaşlarımı çattım. "Ne biçim konuşuyorsun sen bir ölüm meleğiyle?"</p>
 
@@ -1355,9 +602,9 @@ body,
 
 <p class="paragraph">"Biz..." Efe'ye açıklama yapacakken duraksamayla bana dönüp kısık sesle "Biz kimiz harbiden?" dedi bana.</p>
 
-<p class="paragraph">Bana söylediğiyle donakaldım. Ben nereden bilecektim? "Ne bileyim ben?! Elçiler sana birşey söylemedi mi?" Kısık sesle söylediklerimle omzunu kaldırıp indirdi.</p>
+<p class="paragraph">Bana söylediğiyle donakaldım. Ben nereden bilecektim? "Ne bileyim ben?! Elçiler sana bir şey söylemedi mi?" Kısık sesle söylediklerimle omzunu kaldırıp indirdi.</p>
 
-<p class="paragraph">"Yok ama bunların anne ve babası ölmüş herhalde. Bizi de onun için gönderdiler büyük ihtimalle."</p>
+<p class="paragraph">"Yok ama bunların anne ve babası ölmüş herhâlde. Bizi de onun için gönderdiler büyük ihtimalle."</p>
 
 <p class="paragraph">Kafa karışıklığıyla ona baktım. "Niye? Biz iyilik meleği miyiz? Yani... Benden olur da senden pek ümitli değilim açıkçası."</p>
 
@@ -1368,161 +615,69 @@ body,
 <p class="paragraph">Dediğimle "Yalan söylemeyin!" diye bağırarak bize karşılık verdiklerinde irkildim.</p>
 
 <p class="paragraph emphasis">İşimiz çok zordu, değil mi?</p>
-      
-    </div>
 
+</div>
   </section>
-
 </main>
-  <!-- PARAGRAF YORUM PANELİ VE BÖLÜM YORUM PANELİ -->
 
+<!-- YORUM PANELİ -->
 <div class="panel-shade" id="panelShade"></div>
 
-<!-- SAĞDAN AÇILAN PANEL -->
-
 <aside class="comment-panel" id="commentPanel">
-
   <header class="panel-header">
-
-    <div class="panel-title" id="panelTitle">
-      PARAGRAF YORUMLARI
-    </div>
-
-    <button
-      class="panel-close"
-      id="panelClose"
-      type="button"
-      aria-label="Paneli kapat">
-      ×
-    </button>
-
+    <div class="panel-title" id="panelTitle">PARAGRAF YORUMLARI</div>
+    <button class="panel-close" id="panelClose" type="button" aria-label="Paneli kapat">×</button>
   </header>
 
   <div class="panel-content">
-
     <div class="panel-quote" id="panelQuote"></div>
-
-    <div class="panel-section-title" id="panelSectionTitle">
-      YORUMLAR
-    </div>
-
-    <div
-      class="panel-comment-list"
-      id="panelCommentList">
-    </div>
+    <div class="panel-section-title" id="panelSectionTitle">YORUMLAR</div>
+    <div class="panel-comment-list" id="panelCommentList"></div>
 
     <form class="comment-form" id="panelCommentForm">
-
-      <input
-        type="text"
-        id="panelUsername"
-        maxlength="25"
-        placeholder="Kullanıcı adın"
-        autocomplete="nickname"
-        required
-      >
-
-      <textarea
-        id="panelMessage"
-        maxlength="2000"
-        placeholder="Yorumunu yaz..."
-        required
-      ></textarea>
-
+      <input type="text" id="panelUsername" maxlength="25"
+        placeholder="Kullanıcı adın" autocomplete="nickname" required>
+      <textarea id="panelMessage" maxlength="2000"
+        placeholder="Yorumunu yaz..." required></textarea>
       <div class="comment-status" id="panelStatus"></div>
-
-      <button type="submit" id="panelSubmit">
-        Yorum gönder
-      </button>
-
+      <button type="submit" id="panelSubmit">Yorum gönder</button>
     </form>
-
   </div>
-
 </aside>
 
 <!-- OKUMA İLERLEMESİ -->
-
 <div class="reader-progress" id="readerProgress">
-
   <div class="progress-info">
     <span>OKUMA İLERLEMESİ</span>
     <strong id="progressPercent">%0</strong>
   </div>
-
-  <input
-    type="range"
-    id="progressSlider"
-    min="0"
-    max="100"
-    value="0"
-    step="0.1"
-    aria-label="Okuma ilerlemesi"
-  >
-
+  <input type="range" id="progressSlider" min="0" max="100"
+    value="0" step="0.1" aria-label="Okuma ilerlemesi">
   <div class="progress-buttons">
-
-    <button id="previousChapter" type="button" disabled>
-      ← Önceki
-    </button>
-
-    <span id="chapterPosition">
-      Sıfırıncı Bölüm
-    </span>
-
-    <button id="nextChapter" type="button" disabled>
-      Sonraki →
-    </button>
-
+    <button id="previousChapter" type="button" disabled>← Önceki</button>
+    <span id="chapterPosition">Sıfırıncı Bölüm</span>
+    <button id="nextChapter" type="button" disabled>Sonraki →</button>
   </div>
-
 </div>
 
 <!-- ALT İŞLEM ÇUBUĞU -->
-
 <div class="reader-actions">
-
-  <button
-    class="reader-action vote-action"
-    id="voteButton"
-    type="button">
-
+  <button class="reader-action vote-action" id="voteButton" type="button">
     <span class="action-icon" id="voteIcon">☆</span>
-
     <span class="vote-total" id="voteCount">0</span>
-
   </button>
 
-  <button
-    class="reader-action"
-    id="commentsButton"
-    type="button">
-
-    <span class="action-icon">▤</span>
-    <span>Yorumlar</span>
-
+  <button class="reader-action" id="commentsButton" type="button">
+    <span class="action-icon">▤</span><span>Yorumlar</span>
   </button>
 
-  <button
-    class="reader-action"
-    id="shareButton"
-    type="button">
-
-    <span class="action-icon">↗</span>
-    <span>Paylaş</span>
-
+  <button class="reader-action" id="shareButton" type="button">
+    <span class="action-icon">↗</span><span>Paylaş</span>
   </button>
 
-  <button
-    class="reader-action"
-    id="saveButton"
-    type="button">
-
-    <span class="action-icon">♡</span>
-    <span>Kaydet</span>
-
+  <button class="reader-action" id="saveButton" type="button">
+    <span class="action-icon">♡</span><span>Kaydet</span>
   </button>
-
 </div>
 <script>
 "use strict";
@@ -1531,11 +686,8 @@ const $ = id => document.getElementById(id);
 
 /* SUPABASE */
 
-const SUPABASE_URL =
-  "https://edgpwcoypywwodgfkkbi.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_9eEl_WjKST_TLNRrzN7jmA_5npT6GPc";
+const SUPABASE_URL = "https://edgpwcoypywwodgfkkbi.supabase.co";
+const SUPABASE_KEY = "sb_publishable_9eEl_WjKST_TLNRrzN7jmA_5npT6GPc";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -1549,11 +701,9 @@ const topbar = $("topbar");
 const chapterMenu = $("chapterMenu");
 const menuShade = $("menuShade");
 const settingsPopup = $("settingsPopup");
-
 const readerProgress = $("readerProgress");
 const progressSlider = $("progressSlider");
 const progressPercent = $("progressPercent");
-
 const commentPanel = $("commentPanel");
 const panelShade = $("panelShade");
 
@@ -1617,9 +767,7 @@ function hideReaderControls() {
 }
 
 function toggleReaderControls() {
-  controlsVisible
-    ? hideReaderControls()
-    : showReaderControls();
+  controlsVisible ? hideReaderControls() : showReaderControls();
 }
 
 /* BÖLÜM MENÜSÜ */
@@ -1637,9 +785,7 @@ function closeMenu() {
 }
 
 $("menuButton").addEventListener("click", () => {
-  chapterMenu.classList.contains("open")
-    ? closeMenu()
-    : openMenu();
+  chapterMenu.classList.contains("open") ? closeMenu() : openMenu();
 });
 
 $("menuClose").addEventListener("click", closeMenu);
@@ -1650,7 +796,6 @@ document.querySelectorAll(".chapter-link").forEach(link => {
     document.querySelectorAll(".chapter-link").forEach(item => {
       item.classList.remove("active");
     });
-
     link.classList.add("active");
     closeMenu();
   });
@@ -1663,21 +808,14 @@ $("settingsButton").addEventListener("click", () => {
   showReaderControls();
 });
 
-let storyFontSize = Number(
-  getData("rstd_font_size", 19)
-);
-
-storyFontSize = Math.min(
-  29,
-  Math.max(15, storyFontSize)
-);
+let storyFontSize = Number(getData("rstd_font_size", 19));
+storyFontSize = Math.min(29, Math.max(15, storyFontSize));
 
 function updateFontSize() {
   document.documentElement.style.setProperty(
     "--story-font-size",
     storyFontSize + "px"
   );
-
   setData("rstd_font_size", storyFontSize);
 }
 
@@ -1708,7 +846,6 @@ document.querySelectorAll(".color-swatch").forEach(button => {
     });
 
     button.classList.add("active");
-
     setData("rstd_colors", {bg, text});
   });
 });
@@ -1716,21 +853,11 @@ document.querySelectorAll(".color-swatch").forEach(button => {
 const savedColors = getData("rstd_colors", null);
 
 if (savedColors) {
-  document.documentElement.style.setProperty(
-    "--bg",
-    savedColors.bg
-  );
-
-  document.documentElement.style.setProperty(
-    "--text",
-    savedColors.text
-  );
+  document.documentElement.style.setProperty("--bg", savedColors.bg);
+  document.documentElement.style.setProperty("--text", savedColors.text);
 
   document.querySelectorAll(".color-swatch").forEach(item => {
-    item.classList.toggle(
-      "active",
-      item.dataset.bg === savedColors.bg
-    );
+    item.classList.toggle("active", item.dataset.bg === savedColors.bg);
   });
 }
 
@@ -1752,15 +879,10 @@ function updateProgress() {
   );
 
   progressSlider.value = percent;
-
-  progressPercent.textContent =
-    "%" + Math.round(percent);
+  progressPercent.textContent = "%" + Math.round(percent);
 }
 
-window.addEventListener("scroll", updateProgress, {
-  passive: true
-});
-
+window.addEventListener("scroll", updateProgress, {passive:true});
 window.addEventListener("resize", updateProgress);
 
 progressSlider.addEventListener("pointerdown", () => {
@@ -1775,8 +897,7 @@ progressSlider.addEventListener("input", () => {
     behavior: "auto"
   });
 
-  progressPercent.textContent =
-    "%" + Math.round(percent);
+  progressPercent.textContent = "%" + Math.round(percent);
 });
 
 function finishSeeking() {
@@ -1805,17 +926,14 @@ paragraphs.forEach((paragraph, index) => {
   wrapper.appendChild(paragraph);
 
   const button = document.createElement("button");
-
   button.type = "button";
   button.className = "paragraph-comment";
-
   button.innerHTML = `
     <span class="comment-symbol">●</span>
-    <span class="comment-number"
-      id="comment-count-${index}">0</span>
+    <span class="comment-number" id="comment-count-${index}">0</span>
   `;
-
   button.title = "Paragraf yorumları";
+  button.setAttribute("aria-label", "Bu paragrafa yorum yap");
 
   button.addEventListener("click", () => {
     openParagraphPanel(index, paragraph.innerText);
@@ -1824,25 +942,20 @@ paragraphs.forEach((paragraph, index) => {
   wrapper.appendChild(button);
 });
 
-/* PANEL AÇMA */
+/* PANEL AÇMA VE KAPATMA */
 
 function openPanel(mode) {
   panelMode = mode;
-
   panelShade.classList.add("open");
   commentPanel.classList.add("open");
-
   document.body.classList.add("panel-open");
-
   showReaderControls();
 }
 
 function closePanel() {
   panelShade.classList.remove("open");
   commentPanel.classList.remove("open");
-
   document.body.classList.remove("panel-open");
-
   activeParagraph = null;
 }
 
@@ -1856,7 +969,6 @@ async function openParagraphPanel(index, quote) {
 
   $("panelTitle").textContent = "PARAGRAF YORUMLARI";
   $("panelSectionTitle").textContent = "BU PARAGRAFA YAPILAN YORUMLAR";
-
   $("panelQuote").style.display = "block";
   $("panelQuote").textContent = quote;
 
@@ -1865,7 +977,6 @@ async function openParagraphPanel(index, quote) {
   $("panelStatus").textContent = "";
 
   openPanel("paragraph");
-
   await loadComments("paragraph", index);
 }
 
@@ -1876,7 +987,6 @@ async function openChapterComments() {
 
   $("panelTitle").textContent = "BÖLÜM YORUMLARI";
   $("panelSectionTitle").textContent = "SIFIRINCI BÖLÜM";
-
   $("panelQuote").style.display = "none";
 
   $("panelUsername").value = getData("rstd_username", "");
@@ -1884,7 +994,6 @@ async function openChapterComments() {
   $("panelStatus").textContent = "";
 
   openPanel("chapter");
-
   await loadComments("chapter", null);
 }
 
@@ -1893,9 +1002,7 @@ async function openChapterComments() {
 async function loadComments(mode, index) {
   const list = $("panelCommentList");
 
-  list.innerHTML = `
-    <p class="panel-empty">Yorumlar yükleniyor...</p>
-  `;
+  list.innerHTML = '<p class="panel-empty">Yorumlar yükleniyor...</p>';
 
   let query = supabaseClient
     .from("yorumlar")
@@ -1909,22 +1016,16 @@ async function loadComments(mode, index) {
 
   const {data, error} = await query.order(
     "created_at",
-    {ascending: true}
+    {ascending:true}
   );
 
   if (error) {
     console.error(error);
-
-    list.innerHTML = `
-      <p class="panel-empty">
-        Yorumlar yüklenirken bir hata oluştu.
-      </p>
-    `;
-
+    list.innerHTML = '<p class="panel-empty">Yorumlar yüklenirken bir hata oluştu.</p>';
     return;
   }
 
-  renderComments(data || [], list, mode);
+  await renderComments(data || [], list, mode);
 }
 
 /* TARİH */
@@ -1933,11 +1034,11 @@ function formatCommentDate(date) {
   if (!date) return "";
 
   return new Date(date).toLocaleString("tr-TR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit"
+    day:"numeric",
+    month:"long",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
   });
 }
 
@@ -1947,18 +1048,12 @@ async function renderComments(comments, list, mode) {
   list.innerHTML = "";
 
   if (!comments.length) {
-    list.innerHTML = `
-      <p class="panel-empty">
-        Henüz yorum yok. İlk yorumu sen yaz.
-      </p>
-    `;
-
+    list.innerHTML = '<p class="panel-empty">Henüz yorum yok. İlk yorumu sen yaz.</p>';
     return;
   }
 
   const roots = comments.filter(item => !item.parent_id);
   const replies = comments.filter(item => item.parent_id);
-
   const ids = comments.map(item => item.id);
 
   let likes = [];
@@ -1969,9 +1064,7 @@ async function renderComments(comments, list, mode) {
       .select("yorum_id, visitor_id")
       .in("yorum_id", ids);
 
-    if (!result.error) {
-      likes = result.data || [];
-    }
+    if (!result.error) likes = result.data || [];
   }
 
   roots.forEach(item => {
@@ -1979,14 +1072,9 @@ async function renderComments(comments, list, mode) {
       reply => String(reply.parent_id) === String(item.id)
     );
 
-    const card = createCommentElement(
-      item,
-      childReplies,
-      likes,
-      mode
+    list.appendChild(
+      createCommentElement(item, childReplies, likes, mode)
     );
-
-    list.appendChild(card);
   });
 }
 
@@ -1998,9 +1086,7 @@ function createCommentElement(item, replies, likes, mode) {
 
   const avatar = document.createElement("div");
   avatar.className = "comment-avatar";
-
-  avatar.textContent =
-    (item.isim || "A").charAt(0).toUpperCase();
+  avatar.textContent = (item.isim || "A").charAt(0).toUpperCase();
 
   const body = document.createElement("div");
   body.className = "comment-body";
@@ -2028,30 +1114,30 @@ function createCommentElement(item, replies, likes, mode) {
   );
 
   const likeButton = document.createElement("button");
-
   likeButton.type = "button";
-  likeButton.className =
-    "comment-action" + (liked ? " liked" : "");
-
-  likeButton.textContent =
-    "♡ " + commentLikes.length;
+  likeButton.className = "comment-action" + (liked ? " liked" : "");
+  likeButton.textContent = "♡ " + commentLikes.length;
 
   likeButton.addEventListener("click", async () => {
     likeButton.disabled = true;
 
     if (liked) {
-      await supabaseClient
+      const {error} = await supabaseClient
         .from("yorum_begenileri")
         .delete()
         .eq("yorum_id", item.id)
         .eq("visitor_id", VISITOR_ID);
+
+      if (error) console.error(error);
     } else {
-      await supabaseClient
+      const {error} = await supabaseClient
         .from("yorum_begenileri")
         .insert({
-          yorum_id: item.id,
-          visitor_id: VISITOR_ID
+          yorum_id:item.id,
+          visitor_id:VISITOR_ID
         });
+
+      if (error) console.error(error);
     }
 
     if (panelMode === "chapter") {
@@ -2062,7 +1148,6 @@ function createCommentElement(item, replies, likes, mode) {
   });
 
   const replyButton = document.createElement("button");
-
   replyButton.type = "button";
   replyButton.className = "comment-action";
   replyButton.textContent = "Yanıtla";
@@ -2089,33 +1174,35 @@ function createCommentElement(item, replies, likes, mode) {
   replyBox.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const username = getData("rstd_username", "");
+    const usernameValue = getData("rstd_username", "");
+    const replyText = replyInput.value.trim();
 
-    if (!username) {
+    if (!usernameValue) {
       alert("Önce kullanıcı adını girerek bir yorum yapmalısın.");
       return;
     }
 
-    const replyText = replyInput.value.trim();
-
     if (!replyText) return;
+
+    replySubmit.disabled = true;
 
     const {error} = await supabaseClient
       .from("yorumlar")
       .insert({
-        isim: username,
-        yorum: replyText,
-        kitap: BOOK_NAME,
-        bolum: CHAPTER_NUMBER,
-        paragraf: mode === "paragraph"
+        isim:usernameValue,
+        yorum:replyText,
+        kitap:BOOK_NAME,
+        bolum:CHAPTER_NUMBER,
+        paragraf:mode === "paragraph"
           ? String(activeParagraph)
           : String(item.paragraf),
-        parent_id: item.id
+        parent_id:item.id
       });
 
     if (error) {
       alert("Yanıt gönderilemedi.");
       console.error(error);
+      replySubmit.disabled = false;
       return;
     }
 
@@ -2127,23 +1214,14 @@ function createCommentElement(item, replies, likes, mode) {
   });
 
   meta.append(date, likeButton, replyButton);
-
   body.append(username, message, meta, replyBox);
-
   container.append(avatar, body);
 
   replies.forEach(reply => {
-    const replyElement = createCommentElement(
-      reply,
-      [],
-      likes,
-      mode
-    );
-
+    const replyElement = createCommentElement(reply, [], likes, mode);
     replyElement.style.marginLeft = "25px";
     replyElement.style.borderLeft = "2px solid #393939";
     replyElement.style.paddingLeft = "10px";
-
     body.appendChild(replyElement);
   });
 
@@ -2163,48 +1241,41 @@ $("panelCommentForm").addEventListener("submit", async event => {
   const submit = $("panelSubmit");
 
   if (username.length < 2) {
-    status.textContent =
-      "Kullanıcı adı en az 2 karakter olmalı.";
+    status.textContent = "Kullanıcı adı en az 2 karakter olmalı.";
     return;
   }
 
   if (!message) {
-    status.textContent =
-      "Yorum alanı boş bırakılamaz.";
+    status.textContent = "Yorum alanı boş bırakılamaz.";
     return;
   }
 
   isSendingComment = true;
-
   submit.disabled = true;
   submit.textContent = "Gönderiliyor...";
   status.textContent = "";
 
-  const paragraphIndex =
-    panelMode === "paragraph"
-      ? String(activeParagraph)
-      : "0";
+  const paragraphIndex = panelMode === "paragraph"
+    ? String(activeParagraph)
+    : "0";
 
   const {error} = await supabaseClient
     .from("yorumlar")
     .insert({
-      isim: username,
-      yorum: message,
-      kitap: BOOK_NAME,
-      bolum: CHAPTER_NUMBER,
-      paragraf: paragraphIndex,
-      parent_id: null
+      isim:username,
+      yorum:message,
+      kitap:BOOK_NAME,
+      bolum:CHAPTER_NUMBER,
+      paragraf:paragraphIndex,
+      parent_id:null
     });
 
   if (error) {
     console.error(error);
-    status.textContent =
-      "Yorum gönderilemedi. Tekrar deneyebilirsin.";
+    status.textContent = "Yorum gönderilemedi. Tekrar deneyebilirsin.";
   } else {
     setData("rstd_username", username);
-
     $("panelMessage").value = "";
-
     status.textContent = "Yorumun paylaşıldı.";
 
     if (panelMode === "chapter") {
@@ -2244,23 +1315,17 @@ async function updateCommentCounts() {
 
   paragraphs.forEach((paragraph, index) => {
     const counter = $("comment-count-" + index);
-
     if (counter) {
       counter.textContent = counts[String(index)] || 0;
     }
   });
 }
 
-/* ALT ÇUBUK YORUM BUTONU */
+/* BÖLÜM YORUMLARI BUTONU */
 
-$("commentsButton").addEventListener(
-  "click",
-  openChapterComments
-);
+$("commentsButton").addEventListener("click", openChapterComments);
 
-updateCommentCounts();
-
-/* ESCAPE */
+/* ESCAPE İLE KAPATMA */
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
@@ -2270,8 +1335,10 @@ document.addEventListener("keydown", event => {
     hideReaderControls();
   }
 });
-    </script>
-    <script>
+
+updateCommentCounts();
+                                </script>
+                                <script>
 "use strict";
 
 /* OY SİSTEMİ */
@@ -2279,10 +1346,7 @@ document.addEventListener("keydown", event => {
 async function loadVotes() {
   const {count, error} = await supabaseClient
     .from("kitap_oylari")
-    .select("*", {
-      count: "exact",
-      head: true
-    })
+    .select("*", {count:"exact", head:true})
     .eq("kitap", BOOK_NAME);
 
   if (error) {
@@ -2292,13 +1356,12 @@ async function loadVotes() {
 
   $("voteCount").textContent = count || 0;
 
-  const {data: myVote, error: voteError} =
-    await supabaseClient
-      .from("kitap_oylari")
-      .select("id")
-      .eq("kitap", BOOK_NAME)
-      .eq("visitor_id", VISITOR_ID)
-      .maybeSingle();
+  const {data:myVote, error:voteError} = await supabaseClient
+    .from("kitap_oylari")
+    .select("id")
+    .eq("kitap", BOOK_NAME)
+    .eq("visitor_id", VISITOR_ID)
+    .maybeSingle();
 
   if (voteError) {
     console.error(voteError);
@@ -2308,29 +1371,22 @@ async function loadVotes() {
   const button = $("voteButton");
   const icon = $("voteIcon");
 
-  if (myVote) {
-    button.classList.add("active");
-    icon.textContent = "★";
-  } else {
-    button.classList.remove("active");
-    icon.textContent = "☆";
-  }
+  button.classList.toggle("active", Boolean(myVote));
+  icon.textContent = myVote ? "★" : "☆";
 }
 
 /* OY VER / OYU GERİ ÇEK */
 
 $("voteButton").addEventListener("click", async () => {
   const button = $("voteButton");
-
   button.disabled = true;
 
-  const {data: existingVote, error: checkError} =
-    await supabaseClient
-      .from("kitap_oylari")
-      .select("id")
-      .eq("kitap", BOOK_NAME)
-      .eq("visitor_id", VISITOR_ID)
-      .maybeSingle();
+  const {data:existingVote, error:checkError} = await supabaseClient
+    .from("kitap_oylari")
+    .select("id")
+    .eq("kitap", BOOK_NAME)
+    .eq("visitor_id", VISITOR_ID)
+    .maybeSingle();
 
   if (checkError) {
     console.error(checkError);
@@ -2344,14 +1400,16 @@ $("voteButton").addEventListener("click", async () => {
       .delete()
       .eq("id", existingVote.id);
 
-    if (error) console.error(error);
-
+    if (error) {
+      console.error(error);
+      alert("Oy geri alınamadı.");
+    }
   } else {
     const {error} = await supabaseClient
       .from("kitap_oylari")
       .insert({
-        kitap: BOOK_NAME,
-        visitor_id: VISITOR_ID
+        kitap:BOOK_NAME,
+        visitor_id:VISITOR_ID
       });
 
     if (error) {
@@ -2361,7 +1419,6 @@ $("voteButton").addEventListener("click", async () => {
   }
 
   await loadVotes();
-
   button.disabled = false;
 });
 
@@ -2382,11 +1439,9 @@ function isBookSaved() {
 function updateSaveButton() {
   const button = $("saveButton");
   const icon = button.querySelector(".action-icon");
-
   const saved = isBookSaved();
 
   button.classList.toggle("active", saved);
-
   icon.textContent = saved ? "♥" : "♡";
 
   button.querySelector("span:last-child").textContent =
@@ -2403,7 +1458,6 @@ $("saveButton").addEventListener("click", () => {
   }
 
   setData(SAVED_BOOKS_KEY, books);
-
   updateSaveButton();
 });
 
@@ -2413,9 +1467,9 @@ updateSaveButton();
 
 $("shareButton").addEventListener("click", async () => {
   const shareData = {
-    title: "Ringteki Son Dans",
-    text: "Ringteki Son Dans | kesmislalih",
-    url: window.location.href
+    title:"Ringteki Son Dans",
+    text:"Ringteki Son Dans | kesmislalih",
+    url:window.location.href
   };
 
   if (navigator.share) {
@@ -2426,19 +1480,13 @@ $("shareButton").addEventListener("click", async () => {
         console.error("Paylaşım başarısız:", error);
       }
     }
-
   } else if (navigator.clipboard) {
     try {
-      await navigator.clipboard.writeText(
-        window.location.href
-      );
-
+      await navigator.clipboard.writeText(window.location.href);
       alert("Kitap bağlantısı kopyalandı.");
-
     } catch {
       alert("Bağlantı kopyalanamadı.");
     }
-
   } else {
     alert("Bu tarayıcı paylaşımı desteklemiyor.");
   }
@@ -2447,14 +1495,13 @@ $("shareButton").addEventListener("click", async () => {
 /* OKUMA KONUMUNU KAYDET */
 
 const READING_KEY = "rstd_reading_position";
-
 let savePositionTimeout = null;
 
 function saveReadingPosition() {
   setData(READING_KEY, {
-    chapter: "chapter-0",
-    y: Math.round(window.scrollY),
-    savedAt: new Date().toISOString()
+    chapter:"chapter-0",
+    y:Math.round(window.scrollY),
+    savedAt:new Date().toISOString()
   });
 }
 
@@ -2464,10 +1511,7 @@ window.addEventListener("scroll", () => {
   savePositionTimeout = setTimeout(() => {
     saveReadingPosition();
   }, 250);
-
-}, {
-  passive: true
-});
+}, {passive:true});
 
 window.addEventListener("pagehide", saveReadingPosition);
 
@@ -2496,8 +1540,8 @@ if (
 
   resume.addEventListener("click", () => {
     window.scrollTo({
-      top: savedPosition.y,
-      behavior: "smooth"
+      top:savedPosition.y,
+      behavior:"smooth"
     });
 
     resume.remove();
@@ -2518,9 +1562,7 @@ document.addEventListener("contextmenu", event => {
 
 document.addEventListener("copy", event => {
   const selection = window.getSelection();
-
-  const selectedNode =
-    selection?.anchorNode?.parentElement;
+  const selectedNode = selection?.anchorNode?.parentElement;
 
   if (
     event.target.closest?.(".story") ||
@@ -2537,7 +1579,7 @@ document.addEventListener("keydown", event => {
 
   if (
     (event.ctrlKey || event.metaKey) &&
-    ["c", "x", "a", "s", "u"].includes(key)
+    ["c","x","a","s","u"].includes(key)
   ) {
     if (
       event.target.closest?.(".comment-panel") ||
@@ -2594,4 +1636,4 @@ updateProgress();
 </script>
 
 </body>
-    </html>
+</html>
