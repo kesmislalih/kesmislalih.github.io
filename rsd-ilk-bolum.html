@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>Ringteki Son Dans | kesmislalih</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
+:root{
   --bg:#080808;
   --text:#f2f2f2;
   --muted:#999;
@@ -19,172 +18,204 @@
   --story-font-size:19px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
 body{
   margin:0;background:var(--bg);color:var(--text);
   font-family:Montserrat,sans-serif;
   transition:background .2s,color .2s;
 }
 body.panel-open{overflow:hidden}
-button,input,textarea{font-family:inherit}
+button,input,textarea{font:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.page{width:min(100%,760px);margin:auto;padding:30px 24px 130px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px
+}
+.page{width:min(100%,780px);margin:auto;padding:30px 25px 125px}
 
 /* ÜST MENÜ */
 .topbar{
-  position:fixed;top:0;left:0;right:0;z-index:100;height:65px;
-  display:flex;align-items:center;gap:15px;padding:0 20px;
-  background:rgba(8,8,8,.97);border-bottom:1px solid var(--line);
-  backdrop-filter:blur(12px);opacity:0;visibility:hidden;
-  transform:translateY(-100%);transition:.22s;
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:65px;display:flex;align-items:center;gap:16px;
+  padding:0 20px;background:rgba(8,8,8,.97);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(12px);
+  opacity:0;visibility:hidden;transform:translateY(-100%);
+  transition:.22s;
 }
 .topbar.visible{opacity:1;visibility:visible;transform:translateY(0)}
 .topbar a{color:var(--text);text-decoration:none}
-.back-link{flex-shrink:0;font-size:29px;line-height:1}
+.back-link{font-size:27px;line-height:1;flex-shrink:0}
 .topbar-title{
-  flex:1;min-width:0;font-size:14px;font-weight:800;letter-spacing:1px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  flex:1;min-width:0;font-size:13px;font-weight:800;
+  letter-spacing:1.4px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;
 }
-.settings-button,.menu-button{flex-shrink:0;border:0;background:transparent;color:var(--text)}
-.settings-button{color:var(--accent);font:italic 700 28px Georgia,serif;padding:4px}
-.menu-button{font-size:26px;padding:4px}
+.settings-button,.menu-button{
+  flex-shrink:0;border:0;background:transparent;color:var(--text);
+}
+.settings-button{color:var(--accent);font:bold italic 27px Georgia,serif;padding:5px}
+.menu-button{font-size:26px;padding:5px}
 
 /* BÖLÜM MENÜSÜ */
 .menu-shade{
-  position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.72);
+  position:fixed;inset:0;z-index:140;background:#000b;
   opacity:0;visibility:hidden;transition:.22s;
 }
 .menu-shade.visible{opacity:1;visibility:visible}
 .chapter-menu{
   position:fixed;top:0;right:0;bottom:0;z-index:150;
-  width:min(390px,88vw);padding:20px 22px 35px;overflow-y:auto;
-  background:#111;color:#f2f2f2;border-left:1px solid #292929;
+  width:min(390px,88vw);padding:18px 22px 35px;
+  overflow-y:auto;background:#111;color:#f2f2f2;
+  border-left:1px solid #292929;
   transform:translateX(105%);transition:transform .25s ease;
 }
 .chapter-menu.open{transform:translateX(0)}
 .menu-close{
-  display:block;margin-left:auto;padding:3px 8px;background:none;
-  border:0;color:#f2f2f2;font-size:30px;
+  display:block;margin-left:auto;padding:3px 8px;
+  border:0;background:none;color:#f2f2f2;font-size:30px;
 }
 .menu-cover{
-  display:block;width:145px;height:205px;margin:12px auto 22px;
+  display:block;width:145px;height:205px;margin:10px auto 20px;
   object-fit:cover;border-radius:4px;box-shadow:0 8px 25px #0009;
 }
-.menu-book-title{text-align:center;font-size:21px;font-weight:800;letter-spacing:1px;line-height:1.5}
-.menu-author{text-align:center;color:#aaa;font-size:15px;margin-top:8px}
-.menu-divider{height:1px;background:#292929;margin:35px -22px 20px}
+.menu-book-title{
+  text-align:center;font-size:20px;font-weight:800;
+  letter-spacing:1px;line-height:1.5;
+}
+.menu-author{text-align:center;color:#aaa;font-size:13px;margin-top:8px}
+.menu-divider{height:1px;background:#292929;margin:30px -22px 20px}
 .menu-heading{color:#aaa;font-size:11px;letter-spacing:2px;margin:15px 0}
 .chapter-link{
-  display:block;padding:17px 12px;border-bottom:1px solid #292929;
-  color:#eee;text-decoration:none;font-size:15px;transition:.2s;
+  display:block;padding:16px 12px;border-bottom:1px solid #292929;
+  color:#eee;text-decoration:none;font-size:14px;
 }
-.chapter-link:hover,.chapter-link.active{color:var(--accent)}
 .chapter-link.active{
-  background:rgba(165,27,61,.12);border-left:4px solid var(--accent);
-  padding-left:20px;
+  color:var(--accent);background:#a51b3d18;
+  border-left:3px solid var(--accent);padding-left:19px;
 }
 
 /* YAZI AYARLARI */
 .settings-popup{
   display:none;position:fixed;top:75px;right:14px;z-index:160;
-  width:min(390px,calc(100vw - 28px));padding:22px;
+  width:min(370px,calc(100vw - 28px));padding:21px;
   background:#111;color:#eee;border:1px solid #292929;
   border-radius:10px;box-shadow:0 12px 35px #0009;
 }
 .settings-popup.open{display:block}
-.settings-section+.settings-section{margin-top:25px}
-.settings-section p{margin:0 0 15px;color:#aaa;font-size:13px}
-.color-options{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.color-swatch{height:55px;border:3px solid #292929;border-radius:7px}
-.color-swatch.active{border-color:var(--accent)}
-.font-controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.settings-section+.settings-section{margin-top:23px}
+.settings-section p{margin:0 0 13px;color:#aaa;font-size:12px}
+.color-options{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.color-swatch{
+  height:49px;border:2px solid #393939;border-radius:7px;
+  position:relative;
+}
+.color-swatch.active{border:3px solid var(--accent)}
+.font-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .font-controls button{
-  min-height:53px;background:#1d1d1d;color:#eee;
-  border:1px solid #303030;border-radius:7px;
-  font:600 19px Montserrat,sans-serif;
+  min-height:48px;background:#202020;color:#eee;
+  border:1px solid #393939;border-radius:7px;font-size:18px;
 }
 
 /* KİTAP GİRİŞİ */
 .intro{
-  text-align:center;min-height:100vh;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;gap:24px;padding-top:45px;
+  text-align:center;min-height:100vh;display:flex;
+  flex-direction:column;justify-content:center;align-items:center;
+  gap:22px;padding-top:45px;
 }
 .dedication{
-  font-size:clamp(17px,4.5vw,23px);line-height:1.8;color:#d4d4d4;
-  font-style:italic;max-width:600px;
+  max-width:600px;margin:0;font-size:clamp(17px,4.5vw,23px);
+  line-height:1.8;color:#d4d4d4;font-style:italic;
 }
-.intro-image{display:block;width:100%;max-width:520px;height:auto;margin:12px auto;object-fit:cover}
+.intro-image{
+  display:block;width:100%;max-width:520px;height:auto;
+  margin:10px auto;object-fit:cover;
+}
 .book-title{text-transform:uppercase;letter-spacing:5px;line-height:1.6;font-weight:800}
 .book-title small{display:block;color:var(--accent);font-size:14px;letter-spacing:6px}
 .book-title h1{margin:0;font-size:clamp(24px,6vw,38px)}
-.ornament{color:var(--accent);font-size:17px;letter-spacing:3px;line-height:2;overflow-wrap:anywhere;margin:20px 0}
-.audio-player{width:min(100%,420px);margin:10px auto}
-.audio-player iframe{display:block;width:100%;border:0}
+.ornament{
+  color:var(--accent);font-size:17px;letter-spacing:3px;
+  line-height:2;overflow-wrap:anywhere;margin:15px 0;
+}
+.audio-player{width:min(100%,420px);margin:8px auto}
+.audio-player iframe{display:block;width:100%;border:0;border-radius:12px}
 
 /* BÖLÜM BAŞLIĞI */
 .chapter-header{text-align:center;margin:70px 0 55px}
-.chapter-number{color:var(--accent);font-size:14px;letter-spacing:6px;font-weight:800;margin-bottom:22px}
-.chapter-header h2{
-  font-size:clamp(23px,5.5vw,36px);font-weight:800;letter-spacing:4px;
-  line-height:1.5;text-transform:uppercase;margin:0;
+.chapter-number{
+  color:var(--accent);font-size:13px;letter-spacing:6px;
+  font-weight:800;margin-bottom:22px;
 }
-.chapter-header::after{content:"";display:block;height:1px;background:var(--line);margin-top:38px}
+.chapter-header h2{
+  font-size:clamp(23px,5.5vw,36px);font-weight:800;
+  letter-spacing:4px;line-height:1.5;text-transform:uppercase;margin:0;
+}
+.chapter-header:after{
+  content:"";display:block;height:1px;background:var(--line);margin-top:38px;
+}
 
-/* ALINTILAR */
-.quote{text-align:center;font-size:var(--story-font-size);font-style:italic;line-height:1.8;margin:55px 0 35px}
+/* ALINTILAR VE HİKÂYE */
+.quote{
+  text-align:center;font-size:var(--story-font-size);
+  font-style:italic;line-height:1.8;margin:55px 0 35px;
+}
 .quote strong{font-weight:800}
-
-/* HİKÂYE */
 .story{margin-top:55px}
 .paragraph-wrap{position:relative;padding-bottom:30px}
 .paragraph{
-  position:relative;margin:0;padding-right:43px;font-size:var(--story-font-size);
-  font-weight:500;line-height:1.95;white-space:pre-line;overflow-wrap:anywhere;
+  position:relative;margin:0;padding-right:43px;
+  font-size:var(--story-font-size);font-weight:500;
+  line-height:1.95;white-space:pre-line;overflow-wrap:anywhere;
 }
 .paragraph.emphasis{font-weight:700;font-style:italic}
-.paragraph.selected{background:rgba(165,27,61,.12);border-radius:5px}
-.story-ornament{text-align:center;color:var(--accent);font-size:23px;margin:38px 0 48px;letter-spacing:4px}
-
-/* PARAGRAF YORUM BUTONU */
+.paragraph.selected{background:#a51b3d20;border-radius:5px}
 .paragraph-comment{
   position:absolute;right:0;top:1px;min-width:35px;min-height:32px;
   display:flex;align-items:center;justify-content:center;gap:5px;
   border:0;background:transparent;color:var(--accent);font-size:14px;
 }
-.paragraph-comment .comment-symbol{font-size:20px}
-.paragraph-comment .comment-number{font-size:13px}
+.paragraph-comment .comment-symbol{font-size:19px}
+.paragraph-comment .comment-number{font-size:12px}
+.story-ornament{text-align:center;color:var(--accent);font-size:23px;margin:38px 0 48px}
 
-/* YORUM KARTLARI */
-.comment-item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid #292929}
-.comment-avatar{
-  flex-shrink:0;width:39px;height:39px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:#292929;color:#ccc;font-size:15px;font-weight:700;
+/* ALT İŞLEM ÇUBUĞU */
+.reader-actions{
+  position:fixed;left:0;right:0;bottom:0;z-index:110;
+  display:flex;justify-content:space-around;align-items:center;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(8,8,8,.98);border-top:1px solid var(--line);
 }
-.comment-body{flex:1;min-width:0}
-.comment-user{font-weight:800;font-size:13px;margin-bottom:6px}
-.comment-text{color:#ddd;font-size:13px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
-.comment-meta{display:flex;flex-wrap:wrap;gap:13px;color:#888;font-size:11px;margin-top:9px}
-.comment-action{border:0;padding:0;background:transparent;color:#999;font-size:11px}
-.comment-action.liked{color:var(--accent)}
+.reader-action{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;min-width:58px;min-height:48px;
+  padding:3px 8px;border:0;background:transparent;
+  color:#bbb;font-size:10px;transition:.2s;
+}
+.reader-action:active{transform:scale(.93)}
+.reader-action .action-icon{font-size:25px;line-height:1.2;color:var(--accent)}
+.reader-action.active{color:var(--accent)}
+.vote-action{min-width:65px}
+.vote-action .action-icon{font-size:30px}
+.vote-action .vote-total{font-size:11px;color:#ddd;font-weight:700}
 
-/* YORUM FORMU */
-.comment-form{display:flex;flex-direction:column;gap:9px;margin-top:20px}
-.comment-form input,.comment-form textarea{
-  width:100%;padding:12px 14px;color:#eee;background:#202020;
-  border:1px solid #393939;border-radius:8px;outline:none;font-size:13px;
+/* OKUMA İLERLEMESİ */
+.reader-progress{
+  position:fixed;left:0;right:0;bottom:75px;z-index:100;
+  padding:12px 20px 14px;background:rgba(8,8,8,.97);
+  border-top:1px solid var(--line);opacity:0;visibility:hidden;
+  transform:translateY(100%);transition:.22s;
 }
-.comment-form textarea{min-height:85px;resize:vertical}
-.comment-form button{
-  align-self:flex-end;padding:11px 20px;border:0;border-radius:25px;
-  background:var(--accent);color:white;
-}
-.comment-form button:disabled{opacity:.55;cursor:wait}
-.comment-status{color:#aaa;font-size:11px;min-height:15px}
+.reader-progress.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:9px}
+.progress-info strong{color:var(--text)}
+#progressSlider{display:block;width:100%;height:5px;margin:0;accent-color:var(--accent)}
+.progress-buttons{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.progress-buttons button{border:0;background:transparent;color:var(--text);font-size:11px;padding:5px}
+.progress-buttons button:disabled{opacity:.3}
+.progress-buttons span{font-size:10px;color:var(--muted)}
 
 /* YORUM PANELİ */
 .panel-shade{
-  position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.75);
+  position:fixed;inset:0;z-index:300;background:#000c;
   opacity:0;visibility:hidden;transition:.25s;
 }
 .panel-shade.open{opacity:1;visibility:visible}
@@ -196,20 +227,43 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 }
 .comment-panel.open{transform:translateX(0)}
 .panel-header{
-  flex-shrink:0;min-height:72px;display:flex;align-items:center;
-  justify-content:space-between;padding:15px 22px;border-bottom:1px solid #292929;
+  flex-shrink:0;min-height:70px;display:flex;align-items:center;
+  justify-content:space-between;padding:14px 22px;border-bottom:1px solid #292929;
 }
-.panel-title{font-size:14px;font-weight:800;letter-spacing:1.5px}
-.panel-close{width:40px;height:40px;border:0;background:transparent;color:#eee;font-size:32px;line-height:1}
-.panel-content{flex:1;overflow-y:auto;padding:24px}
+.panel-title{font-size:13px;font-weight:800;letter-spacing:1.5px}
+.panel-close{width:40px;height:40px;border:0;background:transparent;color:#eee;font-size:31px}
+.panel-content{flex:1;overflow-y:auto;padding:23px}
 .panel-quote{
-  padding:18px;margin-bottom:25px;background:rgba(165,27,61,.09);
-  border-left:3px solid var(--accent);color:#ddd;font-size:14px;
-  line-height:1.9;white-space:pre-wrap;
+  padding:17px;margin-bottom:24px;background:#a51b3d18;
+  border-left:3px solid var(--accent);color:#ddd;
+  font-size:13px;line-height:1.9;white-space:pre-wrap;
 }
-.panel-section-title{font-size:11px;color:#aaa;letter-spacing:2px;margin:25px 0 10px}
+.panel-section-title{font-size:11px;color:#aaa;letter-spacing:2px;margin:22px 0 10px}
 .panel-comment-list{display:flex;flex-direction:column}
 .panel-empty{color:#888;font-size:13px;padding:20px 0}
+.comment-item{display:flex;gap:11px;padding:14px 0;border-bottom:1px solid #292929}
+.comment-avatar{
+  flex-shrink:0;width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#292929;color:#ccc;font-size:14px;font-weight:700;
+}
+.comment-body{flex:1;min-width:0}
+.comment-user{font-weight:800;font-size:12px;margin-bottom:6px}
+.comment-text{color:#ddd;font-size:13px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.comment-meta{display:flex;flex-wrap:wrap;gap:13px;color:#888;font-size:10px;margin-top:9px}
+.comment-action{border:0;padding:0;background:transparent;color:#999;font-size:10px}
+.comment-action.liked{color:var(--accent)}
+.comment-form{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+.comment-form input,.comment-form textarea{
+  width:100%;padding:12px 14px;color:#eee;background:#202020;
+  border:1px solid #393939;border-radius:8px;outline:none;font-size:13px;
+}
+.comment-form textarea{min-height:85px;resize:vertical}
+.comment-form button{
+  align-self:flex-end;padding:11px 20px;border:0;
+  border-radius:25px;background:var(--accent);color:white;
+}
+.comment-status{color:#aaa;font-size:11px;min-height:15px}
 .reply-box{display:none;margin-top:10px;gap:7px}
 .reply-box.open{display:flex}
 .reply-box input{
@@ -218,78 +272,54 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 }
 .reply-box button{border:0;background:transparent;color:var(--accent)}
 
-/* ALT ÇUBUK */
-.reader-actions{
-  position:fixed;left:0;right:0;bottom:0;z-index:110;
-  display:flex;justify-content:space-around;align-items:center;
-  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
-  background:rgba(8,8,8,.98);border-top:1px solid var(--line);
+/* KALDIĞIN YERDEN DEVAM */
+.resume-reading{
+  display:block;margin:15px auto;padding:12px 18px;
+  color:#fff;background:var(--accent);border:0;border-radius:25px;
 }
-.reader-action{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:4px;min-width:58px;min-height:48px;padding:3px 8px;
-  border:0;background:transparent;color:#bbb;font-size:10px;
-  transition:color .2s,transform .2s;
-}
-.reader-action:active{transform:scale(.92)}
-.reader-action .action-icon{font-size:26px;line-height:1.2;color:var(--accent)}
-.reader-action.active{color:var(--accent)}
-.vote-action{min-width:70px}
-.vote-action .action-icon{font-size:35px}
-.vote-action .vote-total{font-size:11px;color:#ddd;font-weight:700}
 
-/* OKUMA İLERLEMESİ */
-.reader-progress{
-  position:fixed;left:0;right:0;bottom:75px;z-index:100;
-  padding:12px 20px 15px;background:rgba(8,8,8,.97);
-  border-top:1px solid var(--line);opacity:0;visibility:hidden;
-  transform:translateY(100%);transition:.22s;
+/* KÜÇÜK BİLGİ MESAJI */
+.toast{
+  position:fixed;left:50%;bottom:90px;z-index:500;
+  transform:translate(-50%,15px);opacity:0;visibility:hidden;
+  background:#242424;color:#fff;border:1px solid #444;
+  border-radius:25px;padding:11px 17px;font-size:12px;
+  transition:.2s;max-width:calc(100vw - 30px);text-align:center;
 }
-.reader-progress.visible{opacity:1;visibility:visible;transform:translateY(0)}
-.progress-info{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin-bottom:9px}
-.progress-info strong{color:var(--text)}
-#progressSlider{display:block;width:100%;height:5px;margin:0;accent-color:var(--accent);cursor:pointer}
-.progress-buttons{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:11px}
-.progress-buttons button{border:0;background:transparent;color:var(--text);font-size:12px;padding:5px}
-.progress-buttons button:disabled{opacity:.3}
-.progress-buttons span{font-size:11px;color:var(--muted)}
-.resume-reading{display:block;margin:15px auto;padding:12px 18px;color:#fff;background:var(--accent);border:0;border-radius:25px}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
-/* KOPYALAMA ÖNLEMLERİ */
-body,.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
+/* METNİ SEÇME */
+.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
 .comment-panel,.comment-panel *{-webkit-user-select:text;user-select:text}
 
 /* MOBİL */
 @media(max-width:480px){
-  .page{padding:24px 22px 125px}
+  .page{padding:24px 21px 120px}
   .topbar{gap:10px;padding:0 14px}
-  .topbar-title{font-size:13px}
+  .topbar-title{font-size:12px}
   .paragraph{padding-right:38px}
   .paragraph-wrap{padding-bottom:27px}
-  .settings-popup{top:68px;padding:20px 17px}
-  .color-options{gap:10px}
-  .color-swatch{height:52px}
+  .settings-popup{top:68px;padding:19px 16px}
   .menu-cover{width:135px;height:190px}
-  .reader-progress{bottom:75px}
-  .panel-header{min-height:65px}
-  .panel-content{padding:18px}
-  .reader-action{min-width:48px}
+  .panel-header{min-height:64px}
+  .panel-content{padding:17px}
+  .reader-action{min-width:49px}
 }
 </style>
 </head>
 <body>
 
 <nav class="topbar" id="topbar">
-  <a href="ringteki-son-dans.html" class="back-link">←</a>
-  <a href="ringteki-son-dans.html" class="topbar-title">RİNGTEKİ SON DANS</a>
-  <button class="settings-button" id="settingsButton" type="button">Aa</button>
-  <button class="menu-button" id="menuButton" type="button">☷</button>
+  <a href="index.html" class="back-link" aria-label="Geri dön">←</a>
+  <a href="index.html" class="topbar-title">RİNGTEKİ SON DANS</a>
+  <button class="settings-button" id="settingsButton" type="button" aria-label="Yazı ayarları">Aa</button>
+  <button class="menu-button" id="menuButton" type="button" aria-label="Bölüm menüsü">☷</button>
 </nav>
 
 <div class="menu-shade" id="menuShade"></div>
 
-<nav class="chapter-menu" id="chapterMenu">
-  <button class="menu-close" id="menuClose" type="button">×</button>
+<nav class="chapter-menu" id="chapterMenu" aria-label="Kitap bölümleri">
+  <button class="menu-close" id="menuClose" type="button" aria-label="Menüyü kapat">×</button>
   <img class="menu-cover" src="giris-gorsel.png" alt="Ringteki Son Dans kitap kapağı">
   <div class="menu-book-title">RİNGTEKİ SON DANS</div>
   <div class="menu-author">kesmislalih</div>
@@ -304,9 +334,10 @@ body,.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
   <div class="settings-section">
     <p>Sayfa rengi</p>
     <div class="color-options">
-      <button class="color-swatch" data-bg="#ffffff" data-text="#222222" style="background:#fff" type="button" aria-label="Beyaz tema"></button>
-      <button class="color-swatch active" data-bg="#080808" data-text="#f2f2f2" style="background:#080808" type="button" aria-label="Koyu tema"></button>
-      <button class="color-swatch" data-bg="#f4ead5" data-text="#332b22" style="background:#f4ead5" type="button" aria-label="Krem tema"></button>
+      <button class="color-swatch" data-theme="white" data-bg="#ffffff" data-text="#222222" style="background:#fff" type="button" aria-label="Beyaz tema"></button>
+      <button class="color-swatch active" data-theme="dark" data-bg="#080808" data-text="#f2f2f2" style="background:#080808" type="button" aria-label="Koyu tema"></button>
+      <button class="color-swatch" data-theme="black" data-bg="#000000" data-text="#eeeeee" style="background:#000" type="button" aria-label="Siyah tema"></button>
+      <button class="color-swatch" data-theme="cream" data-bg="#f4ead5" data-text="#332b22" style="background:#f4ead5" type="button" aria-label="Krem tema"></button>
     </div>
   </div>
   <div class="settings-section">
@@ -328,9 +359,13 @@ body,.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
     </div>
     <div class="ornament">๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑๋ ࣭ ⭑</div>
     <div class="audio-player">
-      <iframe src="https://open.spotify.com/embed/track/7abpmGpF7PGep2rDU68GBR?utm_source=generator"
-        height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy" title="Spotify müzik oynatıcı"></iframe>
+      <iframe
+        src="https://open.spotify.com/embed/track/7abpmGpF7PGep2rDU68GBR?utm_source=generator"
+        height="152"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        title="Ringteki Son Dans Spotify müzik oynatıcı">
+      </iframe>
     </div>
   </section>
 
@@ -349,9 +384,8 @@ body,.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
     Ardından boksör bebeğin omzuna dokundu. Gözleri acıtan bir ışık ardından soluk renklerin yerine gelmesi bir mucizeydi.
     Belki de kabul edilen büyü...</em></strong></blockquote>
 
-  <div class="story" id="storyContent">
-
-<p class="paragraph">Masallar gerçekti, dünyalar apayrıydı. Her masal her dünyada gerçekleşmezdi. Sihirli peri tozları, süpürgesiyle uçan cadılar, özel güce sahip kahramanlar bir hayalden ibaretti. Onlar yalnızca hayal dünyasına aitti. Gerçek olan tek şey hayal kırıklığından başka bir şey değildi.</p>
+    <div class="story" id="storyContent">
+      <p class="paragraph">Masallar gerçekti, dünyalar apayrıydı. Her masal her dünyada gerçekleşmezdi. Sihirli peri tozları, süpürgesiyle uçan cadılar, özel güce sahip kahramanlar bir hayalden ibaretti. Onlar yalnızca hayal dünyasına aitti. Gerçek olan tek şey hayal kırıklığından başka bir şey değildi.</p>
 
 <p class="paragraph">Aşk vardı bir de. Masalların gerçekleşme imkânıyla aynı masada oturan. O da masallar gibi gerçeklik dışı, hayal kırıklığından oluşan bir boşluktu.</p>
 
@@ -472,6 +506,7 @@ body,.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
 <p class="paragraph">İtiraz istemeyen sesini duyduğumda çenemi dikleştirdim. "Senin burada ölmene göz yumacağımı mı sanıyorsun?" dediğimde güldü. Acı bir gülüştü. "Sanki daha önce öldürmemiş gibi diyor ya bir de," mırıldanarak söylediklerini duymadığımı sandı. Anlamlandıramadığım bazı şeylerden dolayı "O ne demek?" dedim merakla.</p>
 
 <p class="paragraph">"Boşversene," dedi bu sefer umursamazlıkla. Başını içeri uzatıp girmeye kalkışacakken şortunun lastiğinden tuttum.</p>
+
 <p class="paragraph">Üst tarafına hiçbir şey giymemişti. Üzeri çıplaktı. Onu durdurabilmek için şortundan tutmak zorunda kalmıştım.</p>
 
 <p class="paragraph">"Sen manyak mısın?" Bana baktığında şortunu tutup çekmemin şaşkınlığıyla sormuştu bunu. "Aklındakilere beni alet etme, aptal balerin."</p>
@@ -503,7 +538,6 @@ body,.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
 <p class="paragraph">Kulağımı usulca duvardan ayırdım. O kapıyla bakışırken içimi yiyip bitiren sorular beni deli ediyordu. Oraya hemen bakıp gelsem bir şey olmazdı değil mi?</p>
 
 <p class="paragraph">Olmazdı. Kendi vardığım kanıyla o kapıya ilerleyip önünde durdum. Susup yalnızca içeriyi dinlemeye çalıştım. İçeriden yalnızca tekrar eden tik tak sesleri geliyordu. Sanki bir saat vardı ve zaman akıp gittikçe doğuracağı felakete daha da yaklaşıyordu.</p>
-
 <p class="paragraph">Can havliyle kapıyı açtım. İçeriden insan sesi duymamıştım. İçeri girdiğim an odayı kaplayan bilgisayar ve sayaçlar görmüştüm. Yutkunarak açık olan her bir ekranda gezindi gözlerim.</p>
 
 <p class="paragraph">Sayaçların üzerinde 17:42 yazıyordu ve her saniye geçtiği sürede azalıyordu sayaçtaki sayılar. Gözlerim burayı biraz daha tarayınca yerde bir düzenekle karşılaştım. Dinamite benzer şeylerin üzerinde de aynı sayılar yazıyordu ve bu açıkçası benim daha fazla paniklememe neden oluyordu.</p>
@@ -616,14 +650,13 @@ body,.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
 
 <p class="paragraph emphasis">İşimiz çok zordu, değil mi?</p>
 
-</div>
+    </div>
   </section>
 </main>
-
 <!-- YORUM PANELİ -->
 <div class="panel-shade" id="panelShade"></div>
 
-<aside class="comment-panel" id="commentPanel">
+<aside class="comment-panel" id="commentPanel" aria-label="Yorum paneli">
   <header class="panel-header">
     <div class="panel-title" id="panelTitle">PARAGRAF YORUMLARI</div>
     <button class="panel-close" id="panelClose" type="button" aria-label="Paneli kapat">×</button>
@@ -660,42 +693,39 @@ body,.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
   </div>
 </div>
 
-<!-- ALT İŞLEM ÇUBUĞU -->
+<!-- ALT İŞLEM ÇUBUĞI -->
 <div class="reader-actions">
   <button class="reader-action vote-action" id="voteButton" type="button">
     <span class="action-icon" id="voteIcon">☆</span>
     <span class="vote-total" id="voteCount">0</span>
+    <span>Oy ver</span>
   </button>
 
   <button class="reader-action" id="commentsButton" type="button">
-    <span class="action-icon">▤</span><span>Yorumlar</span>
+    <span class="action-icon">▤</span>
+    <span>Yorumlar</span>
   </button>
 
   <button class="reader-action" id="shareButton" type="button">
-    <span class="action-icon">↗</span><span>Paylaş</span>
+    <span class="action-icon">↗</span>
+    <span>Paylaş</span>
   </button>
 
   <button class="reader-action" id="saveButton" type="button">
-    <span class="action-icon">♡</span><span>Kaydet</span>
+    <span class="action-icon">♡</span>
+    <span>Kaydet</span>
   </button>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 "use strict";
 
 const $ = id => document.getElementById(id);
 
-/* SUPABASE */
-
-const SUPABASE_URL = "https://edgpwcoypywwodgfkkbi.supabase.co";
-const SUPABASE_KEY = "sb_publishable_9eEl_WjKST_TLNRrzN7jmA_5npT6GPc";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
 const BOOK_NAME = "Ringteki Son Dans";
-const CHAPTER_NUMBER = 1;
+const CHAPTER_ID = "chapter-0";
 
 const topbar = $("topbar");
 const chapterMenu = $("chapterMenu");
@@ -709,16 +739,16 @@ const panelShade = $("panelShade");
 
 let controlsVisible = false;
 let isSeeking = false;
-let isSendingComment = false;
 let activeParagraph = null;
 let panelMode = "paragraph";
+let toastTimer = null;
 
-/* YEREL KAYIT */
+/* TARAYICI KAYITLARI */
 
 function getData(key, fallback) {
   try {
     const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
+    return value === null ? fallback : JSON.parse(value);
   } catch {
     return fallback;
   }
@@ -728,28 +758,18 @@ function setData(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    console.warn("Kayıt yapılamadı:", error);
+    console.warn("Tarayıcı kaydı yapılamadı:", error);
+    showToast("Tarayıcı kayıt alanı dolmuş olabilir.");
   }
 }
 
-/* ZİYARETÇİ KİMLİĞİ */
-
-function createVisitorId() {
-  let id = getData("rstd_visitor_id", "");
-
-  if (!id) {
-    id = crypto.randomUUID
-      ? crypto.randomUUID()
-      : "visitor-" + Date.now() + "-" +
-        Math.random().toString(36).slice(2);
-
-    setData("rstd_visitor_id", id);
-  }
-
-  return id;
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
 }
-
-const VISITOR_ID = createVisitorId();
 
 /* ÜST MENÜ */
 
@@ -787,35 +807,24 @@ function closeMenu() {
 $("menuButton").addEventListener("click", () => {
   chapterMenu.classList.contains("open") ? closeMenu() : openMenu();
 });
-
 $("menuClose").addEventListener("click", closeMenu);
 menuShade.addEventListener("click", closeMenu);
 
 document.querySelectorAll(".chapter-link").forEach(link => {
   link.addEventListener("click", () => {
-    document.querySelectorAll(".chapter-link").forEach(item => {
-      item.classList.remove("active");
-    });
+    document.querySelectorAll(".chapter-link").forEach(item => item.classList.remove("active"));
     link.classList.add("active");
     closeMenu();
   });
 });
 
-/* YAZI AYARLARI */
-
-$("settingsButton").addEventListener("click", () => {
-  settingsPopup.classList.toggle("open");
-  showReaderControls();
-});
+/* YAZI BOYUTU */
 
 let storyFontSize = Number(getData("rstd_font_size", 19));
 storyFontSize = Math.min(29, Math.max(15, storyFontSize));
 
 function updateFontSize() {
-  document.documentElement.style.setProperty(
-    "--story-font-size",
-    storyFontSize + "px"
-  );
+  document.documentElement.style.setProperty("--story-font-size", storyFontSize + "px");
   setData("rstd_font_size", storyFontSize);
 }
 
@@ -831,53 +840,55 @@ $("fontDecrease").addEventListener("click", () => {
 
 updateFontSize();
 
-/* SAYFA RENKLERİ */
+/* SAYFA TEMALARI */
+
+const themePresets = {
+  white: {bg:"#ffffff", text:"#222222"},
+  dark: {bg:"#080808", text:"#f2f2f2"},
+  black: {bg:"#000000", text:"#eeeeee"},
+  cream: {bg:"#f4ead5", text:"#332b22"}
+};
+
+function applyTheme(themeName) {
+  const theme = themePresets[themeName] || themePresets.dark;
+
+  document.documentElement.style.setProperty("--bg", theme.bg);
+  document.documentElement.style.setProperty("--text", theme.text);
+
+  document.querySelectorAll(".color-swatch").forEach(button => {
+    button.classList.toggle("active", button.dataset.theme === themeName);
+  });
+
+  const topbarColor = themeName === "white" ? "#ffffff" :
+    themeName === "cream" ? "#f4ead5" : "#080808";
+  document.querySelector(".topbar").style.background = topbarColor;
+  document.querySelector(".reader-actions").style.background = topbarColor;
+  document.querySelector(".reader-progress").style.background = topbarColor;
+
+  setData("rstd_theme", themeName);
+}
 
 document.querySelectorAll(".color-swatch").forEach(button => {
-  button.addEventListener("click", () => {
-    const bg = button.dataset.bg;
-    const text = button.dataset.text;
-
-    document.documentElement.style.setProperty("--bg", bg);
-    document.documentElement.style.setProperty("--text", text);
-
-    document.querySelectorAll(".color-swatch").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-    setData("rstd_colors", {bg, text});
-  });
+  button.addEventListener("click", () => applyTheme(button.dataset.theme));
 });
 
-const savedColors = getData("rstd_colors", null);
+applyTheme(getData("rstd_theme", "dark"));
 
-if (savedColors) {
-  document.documentElement.style.setProperty("--bg", savedColors.bg);
-  document.documentElement.style.setProperty("--text", savedColors.text);
-
-  document.querySelectorAll(".color-swatch").forEach(item => {
-    item.classList.toggle("active", item.dataset.bg === savedColors.bg);
-  });
-}
+$("settingsButton").addEventListener("click", () => {
+  settingsPopup.classList.toggle("open");
+  showReaderControls();
+});
 
 /* OKUMA İLERLEMESİ */
 
 function getScrollLimit() {
-  return Math.max(
-    1,
-    document.documentElement.scrollHeight - window.innerHeight
-  );
+  return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 }
 
 function updateProgress() {
   if (isSeeking) return;
 
-  const percent = Math.min(
-    100,
-    Math.max(0, window.scrollY / getScrollLimit() * 100)
-  );
-
+  const percent = Math.min(100, Math.max(0, window.scrollY / getScrollLimit() * 100));
   progressSlider.value = percent;
   progressPercent.textContent = "%" + Math.round(percent);
 }
@@ -891,12 +902,7 @@ progressSlider.addEventListener("pointerdown", () => {
 
 progressSlider.addEventListener("input", () => {
   const percent = Number(progressSlider.value);
-
-  window.scrollTo({
-    top: percent / 100 * getScrollLimit(),
-    behavior: "auto"
-  });
-
+  window.scrollTo({top:percent / 100 * getScrollLimit(), behavior:"auto"});
   progressPercent.textContent = "%" + Math.round(percent);
 });
 
@@ -910,14 +916,12 @@ progressSlider.addEventListener("change", finishSeeking);
 progressSlider.addEventListener("pointerup", finishSeeking);
 progressSlider.addEventListener("pointercancel", finishSeeking);
 
-/* PARAGRAFLAR */
+/* PARAGRAF YORUM DÜĞMELERİ */
 
-const paragraphs = [
-  ...document.querySelectorAll("#storyContent .paragraph")
-];
+const paragraphs = [...document.querySelectorAll("#storyContent .paragraph")];
 
 paragraphs.forEach((paragraph, index) => {
-  paragraph.dataset.paragraphId = "p-" + index;
+  paragraph.dataset.paragraphId = String(index);
 
   const wrapper = document.createElement("div");
   wrapper.className = "paragraph-wrap";
@@ -932,7 +936,7 @@ paragraphs.forEach((paragraph, index) => {
     <span class="comment-symbol">●</span>
     <span class="comment-number" id="comment-count-${index}">0</span>
   `;
-  button.title = "Paragraf yorumları";
+  button.title = "Bu paragrafa yorum yap";
   button.setAttribute("aria-label", "Bu paragrafa yorum yap");
 
   button.addEventListener("click", () => {
@@ -942,10 +946,9 @@ paragraphs.forEach((paragraph, index) => {
   wrapper.appendChild(button);
 });
 
-/* PANEL AÇMA VE KAPATMA */
+/* YORUM PANELİNİ AÇ / KAPAT */
 
-function openPanel(mode) {
-  panelMode = mode;
+function openPanel() {
   panelShade.classList.add("open");
   commentPanel.classList.add("open");
   document.body.classList.add("panel-open");
@@ -956,195 +959,171 @@ function closePanel() {
   panelShade.classList.remove("open");
   commentPanel.classList.remove("open");
   document.body.classList.remove("panel-open");
+
+  document.querySelectorAll(".paragraph.selected").forEach(item => {
+    item.classList.remove("selected");
+  });
+
   activeParagraph = null;
 }
 
 $("panelClose").addEventListener("click", closePanel);
 panelShade.addEventListener("click", closePanel);
 
-/* PARAGRAF YORUMLARI */
+/* YORUM VERİLERİ */
 
-async function openParagraphPanel(index, quote) {
+const COMMENTS_KEY = "rstd_local_comments";
+const USERNAME_KEY = "rstd_username";
+
+function getComments() {
+  return getData(COMMENTS_KEY, []);
+}
+
+function saveComments(comments) {
+  setData(COMMENTS_KEY, comments);
+}
+
+function makeId() {
+  return "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+}
+
+function openParagraphPanel(index, quote) {
   activeParagraph = index;
+  panelMode = "paragraph";
+
+  document.querySelectorAll(".paragraph.selected").forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  paragraphs[index].classList.add("selected");
 
   $("panelTitle").textContent = "PARAGRAF YORUMLARI";
   $("panelSectionTitle").textContent = "BU PARAGRAFA YAPILAN YORUMLAR";
   $("panelQuote").style.display = "block";
   $("panelQuote").textContent = quote;
 
-  $("panelUsername").value = getData("rstd_username", "");
+  $("panelUsername").value = getData(USERNAME_KEY, "");
   $("panelMessage").value = "";
   $("panelStatus").textContent = "";
 
-  openPanel("paragraph");
-  await loadComments("paragraph", index);
+  openPanel();
+  renderCurrentComments();
 }
 
-/* BÖLÜM YORUMLARI */
-
-async function openChapterComments() {
+function openChapterComments() {
   activeParagraph = null;
+  panelMode = "chapter";
 
   $("panelTitle").textContent = "BÖLÜM YORUMLARI";
-  $("panelSectionTitle").textContent = "SIFIRINCI BÖLÜM";
+  $("panelSectionTitle").textContent = "SIFIRINCI BÖLÜMÜN YORUMLARI";
   $("panelQuote").style.display = "none";
 
-  $("panelUsername").value = getData("rstd_username", "");
+  $("panelUsername").value = getData(USERNAME_KEY, "");
   $("panelMessage").value = "";
   $("panelStatus").textContent = "";
 
-  openPanel("chapter");
-  await loadComments("chapter", null);
+  openPanel();
+  renderCurrentComments();
 }
 
-/* YORUMLARI YÜKLE */
+function getVisibleComments() {
+  return getComments().filter(comment => {
+    if (comment.book !== BOOK_NAME) return false;
+    if (comment.chapter !== CHAPTER_ID) return false;
+    if (comment.parentId) return false;
 
-async function loadComments(mode, index) {
-  const list = $("panelCommentList");
+    if (panelMode === "paragraph") {
+      return comment.type === "paragraph" &&
+        comment.paragraph === activeParagraph;
+    }
 
-  list.innerHTML = '<p class="panel-empty">Yorumlar yükleniyor...</p>';
-
-  let query = supabaseClient
-    .from("yorumlar")
-    .select("id, isim, yorum, created_at, parent_id, paragraf")
-    .eq("kitap", BOOK_NAME)
-    .eq("bolum", CHAPTER_NUMBER);
-
-  if (mode === "paragraph") {
-    query = query.eq("paragraf", String(index));
-  }
-
-  const {data, error} = await query.order(
-    "created_at",
-    {ascending:true}
-  );
-
-  if (error) {
-    console.error(error);
-    list.innerHTML = '<p class="panel-empty">Yorumlar yüklenirken bir hata oluştu.</p>';
-    return;
-  }
-
-  await renderComments(data || [], list, mode);
+    return comment.type === "chapter";
+  });
 }
 
-/* TARİH */
+/* YORUM TARİHİ */
 
 function formatCommentDate(date) {
-  if (!date) return "";
-
   return new Date(date).toLocaleString("tr-TR", {
-    day:"numeric",
-    month:"long",
-    year:"numeric",
-    hour:"2-digit",
-    minute:"2-digit"
+    day:"numeric", month:"long", year:"numeric",
+    hour:"2-digit", minute:"2-digit"
   });
 }
+  /* YORUMLARI EKRANA BAS */
 
-/* YORUMLARI GÖSTER */
+function renderCurrentComments() {
+  const list = $("panelCommentList");
+  const comments = getComments();
+  const roots = getVisibleComments();
 
-async function renderComments(comments, list, mode) {
   list.innerHTML = "";
 
-  if (!comments.length) {
+  if (!roots.length) {
     list.innerHTML = '<p class="panel-empty">Henüz yorum yok. İlk yorumu sen yaz.</p>';
+    updateCommentCounts();
     return;
   }
 
-  const roots = comments.filter(item => !item.parent_id);
-  const replies = comments.filter(item => item.parent_id);
-  const ids = comments.map(item => item.id);
+  roots.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
 
-  let likes = [];
-
-  if (ids.length) {
-    const result = await supabaseClient
-      .from("yorum_begenileri")
-      .select("yorum_id, visitor_id")
-      .in("yorum_id", ids);
-
-    if (!result.error) likes = result.data || [];
-  }
-
-  roots.forEach(item => {
-    const childReplies = replies.filter(
-      reply => String(reply.parent_id) === String(item.id)
-    );
-
-    list.appendChild(
-      createCommentElement(item, childReplies, likes, mode)
-    );
+  roots.forEach(comment => {
+    const replies = comments.filter(reply => reply.parentId === comment.id);
+    list.appendChild(createCommentElement(comment, replies));
   });
+
+  updateCommentCounts();
 }
 
-/* TEK YORUM KARTI */
-
-function createCommentElement(item, replies, likes, mode) {
+function createCommentElement(comment, replies = []) {
   const container = document.createElement("div");
   container.className = "comment-item";
 
   const avatar = document.createElement("div");
   avatar.className = "comment-avatar";
-  avatar.textContent = (item.isim || "A").charAt(0).toUpperCase();
+  avatar.textContent = (comment.username || "A").charAt(0).toUpperCase();
 
   const body = document.createElement("div");
   body.className = "comment-body";
 
   const username = document.createElement("div");
   username.className = "comment-user";
-  username.textContent = item.isim || "Anonim";
+  username.textContent = comment.username || "Anonim";
 
   const message = document.createElement("div");
   message.className = "comment-text";
-  message.textContent = item.yorum || "";
+  message.textContent = comment.message || "";
 
   const meta = document.createElement("div");
   meta.className = "comment-meta";
 
   const date = document.createElement("span");
-  date.textContent = formatCommentDate(item.created_at);
-
-  const commentLikes = likes.filter(
-    like => String(like.yorum_id) === String(item.id)
-  );
-
-  const liked = commentLikes.some(
-    like => like.visitor_id === VISITOR_ID
-  );
+  date.textContent = formatCommentDate(comment.createdAt);
 
   const likeButton = document.createElement("button");
   likeButton.type = "button";
-  likeButton.className = "comment-action" + (liked ? " liked" : "");
-  likeButton.textContent = "♡ " + commentLikes.length;
+  likeButton.className = "comment-action";
 
-  likeButton.addEventListener("click", async () => {
-    likeButton.disabled = true;
+  const visitorId = getVisitorId();
+  const liked = (comment.likes || []).includes(visitorId);
 
-    if (liked) {
-      const {error} = await supabaseClient
-        .from("yorum_begenileri")
-        .delete()
-        .eq("yorum_id", item.id)
-        .eq("visitor_id", VISITOR_ID);
+  likeButton.classList.toggle("liked", liked);
+  likeButton.textContent = (liked ? "♥ " : "♡ ") + (comment.likes || []).length;
 
-      if (error) console.error(error);
+  likeButton.addEventListener("click", () => {
+    const allComments = getComments();
+    const target = allComments.find(item => item.id === comment.id);
+    if (!target) return;
+
+    target.likes = target.likes || [];
+
+    if (target.likes.includes(visitorId)) {
+      target.likes = target.likes.filter(id => id !== visitorId);
     } else {
-      const {error} = await supabaseClient
-        .from("yorum_begenileri")
-        .insert({
-          yorum_id:item.id,
-          visitor_id:VISITOR_ID
-        });
-
-      if (error) console.error(error);
+      target.likes.push(visitorId);
     }
 
-    if (panelMode === "chapter") {
-      await loadComments("chapter", null);
-    } else {
-      await loadComments("paragraph", activeParagraph);
-    }
+    saveComments(allComments);
+    renderCurrentComments();
   });
 
   const replyButton = document.createElement("button");
@@ -1169,48 +1148,41 @@ function createCommentElement(item, replies, likes, mode) {
 
   replyButton.addEventListener("click", () => {
     replyBox.classList.toggle("open");
+    if (replyBox.classList.contains("open")) replyInput.focus();
   });
 
-  replyBox.addEventListener("submit", async event => {
+  replyBox.addEventListener("submit", event => {
     event.preventDefault();
 
-    const usernameValue = getData("rstd_username", "");
+    const usernameValue = getData(USERNAME_KEY, "");
     const replyText = replyInput.value.trim();
 
     if (!usernameValue) {
-      alert("Önce kullanıcı adını girerek bir yorum yapmalısın.");
+      showToast("Yanıt vermeden önce yorum alanına kullanıcı adını yazmalısın.");
+      $("panelUsername").focus();
       return;
     }
 
     if (!replyText) return;
 
-    replySubmit.disabled = true;
+    const allComments = getComments();
 
-    const {error} = await supabaseClient
-      .from("yorumlar")
-      .insert({
-        isim:usernameValue,
-        yorum:replyText,
-        kitap:BOOK_NAME,
-        bolum:CHAPTER_NUMBER,
-        paragraf:mode === "paragraph"
-          ? String(activeParagraph)
-          : String(item.paragraf),
-        parent_id:item.id
-      });
+    allComments.push({
+      id:makeId(),
+      book:BOOK_NAME,
+      chapter:CHAPTER_ID,
+      type:comment.type,
+      paragraph:comment.paragraph,
+      parentId:comment.id,
+      username:usernameValue,
+      message:replyText,
+      createdAt:new Date().toISOString(),
+      likes:[]
+    });
 
-    if (error) {
-      alert("Yanıt gönderilemedi.");
-      console.error(error);
-      replySubmit.disabled = false;
-      return;
-    }
-
-    if (panelMode === "chapter") {
-      await loadComments("chapter", null);
-    } else {
-      await loadComments("paragraph", activeParagraph);
-    }
+    saveComments(allComments);
+    renderCurrentComments();
+    showToast("Yanıtın eklendi.");
   });
 
   meta.append(date, likeButton, replyButton);
@@ -1218,27 +1190,89 @@ function createCommentElement(item, replies, likes, mode) {
   container.append(avatar, body);
 
   replies.forEach(reply => {
-    const replyElement = createCommentElement(reply, [], likes, mode);
-    replyElement.style.marginLeft = "25px";
-    replyElement.style.borderLeft = "2px solid #393939";
-    replyElement.style.paddingLeft = "10px";
-    body.appendChild(replyElement);
+    const replyContainer = document.createElement("div");
+    replyContainer.className = "comment-item";
+    replyContainer.style.marginLeft = "20px";
+    replyContainer.style.borderLeft = "2px solid #393939";
+    replyContainer.style.paddingLeft = "10px";
+
+    const replyAvatar = document.createElement("div");
+    replyAvatar.className = "comment-avatar";
+    replyAvatar.textContent = (reply.username || "A").charAt(0).toUpperCase();
+
+    const replyBody = document.createElement("div");
+    replyBody.className = "comment-body";
+
+    const replyName = document.createElement("div");
+    replyName.className = "comment-user";
+    replyName.textContent = reply.username || "Anonim";
+
+    const replyMessage = document.createElement("div");
+    replyMessage.className = "comment-text";
+    replyMessage.textContent = reply.message || "";
+
+    const replyMeta = document.createElement("div");
+    replyMeta.className = "comment-meta";
+
+    const replyDate = document.createElement("span");
+    replyDate.textContent = formatCommentDate(reply.createdAt);
+
+    const replyLike = document.createElement("button");
+    replyLike.type = "button";
+    replyLike.className = "comment-action";
+
+    const replyLiked = (reply.likes || []).includes(visitorId);
+    replyLike.classList.toggle("liked", replyLiked);
+    replyLike.textContent = (replyLiked ? "♥ " : "♡ ") + (reply.likes || []).length;
+
+    replyLike.addEventListener("click", () => {
+      const allComments = getComments();
+      const target = allComments.find(item => item.id === reply.id);
+      if (!target) return;
+
+      target.likes = target.likes || [];
+
+      if (target.likes.includes(visitorId)) {
+        target.likes = target.likes.filter(id => id !== visitorId);
+      } else {
+        target.likes.push(visitorId);
+      }
+
+      saveComments(allComments);
+      renderCurrentComments();
+    });
+
+    replyMeta.append(replyDate, replyLike);
+    replyBody.append(replyName, replyMessage, replyMeta);
+    replyContainer.append(replyAvatar, replyBody);
+    body.appendChild(replyContainer);
   });
 
   return container;
 }
 
+/* KULLANICI KİMLİĞİ */
+
+function getVisitorId() {
+  let id = getData("rstd_visitor_id", "");
+
+  if (!id) {
+    id = "visitor-" + Date.now() + "-" +
+      Math.random().toString(36).slice(2, 10);
+    setData("rstd_visitor_id", id);
+  }
+
+  return id;
+}
+
 /* YORUM GÖNDER */
 
-$("panelCommentForm").addEventListener("submit", async event => {
+$("panelCommentForm").addEventListener("submit", event => {
   event.preventDefault();
-
-  if (isSendingComment) return;
 
   const username = $("panelUsername").value.trim();
   const message = $("panelMessage").value.trim();
   const status = $("panelStatus");
-  const submit = $("panelSubmit");
 
   if (username.length < 2) {
     status.textContent = "Kullanıcı adı en az 2 karakter olmalı.";
@@ -1250,179 +1284,94 @@ $("panelCommentForm").addEventListener("submit", async event => {
     return;
   }
 
-  isSendingComment = true;
-  submit.disabled = true;
-  submit.textContent = "Gönderiliyor...";
-  status.textContent = "";
+  const comment = {
+    id:makeId(),
+    book:BOOK_NAME,
+    chapter:CHAPTER_ID,
+    type:panelMode,
+    paragraph:panelMode === "paragraph" ? activeParagraph : null,
+    parentId:null,
+    username,
+    message,
+    createdAt:new Date().toISOString(),
+    likes:[]
+  };
 
-  const paragraphIndex = panelMode === "paragraph"
-    ? String(activeParagraph)
-    : "0";
+  const comments = getComments();
+  comments.push(comment);
 
-  const {error} = await supabaseClient
-    .from("yorumlar")
-    .insert({
-      isim:username,
-      yorum:message,
-      kitap:BOOK_NAME,
-      bolum:CHAPTER_NUMBER,
-      paragraf:paragraphIndex,
-      parent_id:null
-    });
+  saveComments(comments);
+  setData(USERNAME_KEY, username);
 
-  if (error) {
-    console.error(error);
-    status.textContent = "Yorum gönderilemedi. Tekrar deneyebilirsin.";
-  } else {
-    setData("rstd_username", username);
-    $("panelMessage").value = "";
-    status.textContent = "Yorumun paylaşıldı.";
+  $("panelMessage").value = "";
+  $("panelUsername").value = username;
+  status.textContent = "Yorumun eklendi.";
 
-    if (panelMode === "chapter") {
-      await loadComments("chapter", null);
-    } else {
-      await loadComments("paragraph", activeParagraph);
-    }
-
-    await updateCommentCounts();
-  }
-
-  isSendingComment = false;
-  submit.disabled = false;
-  submit.textContent = "Yorum gönder";
+  renderCurrentComments();
+  updateCommentCounts();
+  showToast("Yorumun kaydedildi.");
 });
 
 /* PARAGRAF YORUM SAYILARI */
 
-async function updateCommentCounts() {
-  const {data, error} = await supabaseClient
-    .from("yorumlar")
-    .select("paragraf")
-    .eq("kitap", BOOK_NAME)
-    .eq("bolum", CHAPTER_NUMBER);
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  const counts = {};
-
-  (data || []).forEach(item => {
-    const key = String(item.paragraf);
-    counts[key] = (counts[key] || 0) + 1;
-  });
+function updateCommentCounts() {
+  const comments = getComments();
 
   paragraphs.forEach((paragraph, index) => {
+    const count = comments.filter(comment =>
+      comment.book === BOOK_NAME &&
+      comment.chapter === CHAPTER_ID &&
+      comment.type === "paragraph" &&
+      comment.paragraph === index
+    ).length;
+
     const counter = $("comment-count-" + index);
-    if (counter) {
-      counter.textContent = counts[String(index)] || 0;
-    }
+    if (counter) counter.textContent = count;
   });
 }
 
-/* BÖLÜM YORUMLARI BUTONU */
+/* BÖLÜM YORUMLARI */
 
 $("commentsButton").addEventListener("click", openChapterComments);
 
-/* ESCAPE İLE KAPATMA */
+/* OYLAMA */
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closePanel();
-    closeMenu();
-    settingsPopup.classList.remove("open");
-    hideReaderControls();
-  }
-});
+const VOTE_KEY = "rstd_book_votes";
+const MY_VOTE_KEY = "rstd_my_vote";
 
-updateCommentCounts();
-                                </script>
-                                <script>
-"use strict";
-
-/* OY SİSTEMİ */
-
-async function loadVotes() {
-  const {count, error} = await supabaseClient
-    .from("kitap_oylari")
-    .select("*", {count:"exact", head:true})
-    .eq("kitap", BOOK_NAME);
-
-  if (error) {
-    console.error("Oy sayısı alınamadı:", error);
-    return;
-  }
-
-  $("voteCount").textContent = count || 0;
-
-  const {data:myVote, error:voteError} = await supabaseClient
-    .from("kitap_oylari")
-    .select("id")
-    .eq("kitap", BOOK_NAME)
-    .eq("visitor_id", VISITOR_ID)
-    .maybeSingle();
-
-  if (voteError) {
-    console.error(voteError);
-    return;
-  }
-
-  const button = $("voteButton");
-  const icon = $("voteIcon");
-
-  button.classList.toggle("active", Boolean(myVote));
-  icon.textContent = myVote ? "★" : "☆";
+function getVotes() {
+  return getData(VOTE_KEY, []);
 }
 
-/* OY VER / OYU GERİ ÇEK */
+function updateVotes() {
+  const votes = getVotes();
+  const hasVoted = getData(MY_VOTE_KEY, false);
 
-$("voteButton").addEventListener("click", async () => {
-  const button = $("voteButton");
-  button.disabled = true;
+  $("voteCount").textContent = votes.length;
+  $("voteIcon").textContent = hasVoted ? "★" : "☆";
+  $("voteButton").classList.toggle("active", hasVoted);
+}
 
-  const {data:existingVote, error:checkError} = await supabaseClient
-    .from("kitap_oylari")
-    .select("id")
-    .eq("kitap", BOOK_NAME)
-    .eq("visitor_id", VISITOR_ID)
-    .maybeSingle();
+$("voteButton").addEventListener("click", () => {
+  let votes = getVotes();
+  const hasVoted = getData(MY_VOTE_KEY, false);
+  const visitorId = getVisitorId();
 
-  if (checkError) {
-    console.error(checkError);
-    button.disabled = false;
-    return;
-  }
-
-  if (existingVote) {
-    const {error} = await supabaseClient
-      .from("kitap_oylari")
-      .delete()
-      .eq("id", existingVote.id);
-
-    if (error) {
-      console.error(error);
-      alert("Oy geri alınamadı.");
-    }
+  if (hasVoted) {
+    votes = votes.filter(id => id !== visitorId);
+    setData(MY_VOTE_KEY, false);
+    showToast("Oyun geri alındı.");
   } else {
-    const {error} = await supabaseClient
-      .from("kitap_oylari")
-      .insert({
-        kitap:BOOK_NAME,
-        visitor_id:VISITOR_ID
-      });
-
-    if (error) {
-      console.error(error);
-      alert("Oy kaydedilemedi. Tekrar deneyebilirsin.");
-    }
+    if (!votes.includes(visitorId)) votes.push(visitorId);
+    setData(MY_VOTE_KEY, true);
+    showToast("Oyun kaydedildi. Teşekkürler!");
   }
 
-  await loadVotes();
-  button.disabled = false;
+  setData(VOTE_KEY, votes);
+  updateVotes();
 });
 
-loadVotes();
+updateVotes();
 
 /* KİTABI KAYDET */
 
@@ -1432,18 +1381,13 @@ function getSavedBooks() {
   return getData(SAVED_BOOKS_KEY, []);
 }
 
-function isBookSaved() {
-  return getSavedBooks().includes(BOOK_NAME);
-}
-
 function updateSaveButton() {
   const button = $("saveButton");
   const icon = button.querySelector(".action-icon");
-  const saved = isBookSaved();
+  const saved = getSavedBooks().includes(BOOK_NAME);
 
   button.classList.toggle("active", saved);
   icon.textContent = saved ? "♥" : "♡";
-
   button.querySelector("span:last-child").textContent =
     saved ? "Kaydedildi" : "Kaydet";
 }
@@ -1453,8 +1397,10 @@ $("saveButton").addEventListener("click", () => {
 
   if (books.includes(BOOK_NAME)) {
     books = books.filter(book => book !== BOOK_NAME);
+    showToast("Kitap kayıtlı kitaplarından çıkarıldı.");
   } else {
     books.push(BOOK_NAME);
+    showToast("Kitap kayıtlı kitaplarına eklendi.");
   }
 
   setData(SAVED_BOOKS_KEY, books);
@@ -1478,19 +1424,34 @@ $("shareButton").addEventListener("click", async () => {
     } catch (error) {
       if (error.name !== "AbortError") {
         console.error("Paylaşım başarısız:", error);
+        copyBookLink();
       }
     }
-  } else if (navigator.clipboard) {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      alert("Kitap bağlantısı kopyalandı.");
-    } catch {
-      alert("Bağlantı kopyalanamadı.");
-    }
   } else {
-    alert("Bu tarayıcı paylaşımı desteklemiyor.");
+    copyBookLink();
   }
 });
+
+async function copyBookLink() {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    showToast("Kitap bağlantısı kopyalandı.");
+  } catch {
+    const temporaryInput = document.createElement("textarea");
+    temporaryInput.value = window.location.href;
+    document.body.appendChild(temporaryInput);
+    temporaryInput.select();
+
+    try {
+      document.execCommand("copy");
+      showToast("Kitap bağlantısı kopyalandı.");
+    } catch {
+      showToast("Bağlantı kopyalanamadı.");
+    }
+
+    temporaryInput.remove();
+  }
+}
 
 /* OKUMA KONUMUNU KAYDET */
 
@@ -1499,7 +1460,7 @@ let savePositionTimeout = null;
 
 function saveReadingPosition() {
   setData(READING_KEY, {
-    chapter:"chapter-0",
+    chapter:CHAPTER_ID,
     y:Math.round(window.scrollY),
     savedAt:new Date().toISOString()
   });
@@ -1507,18 +1468,13 @@ function saveReadingPosition() {
 
 window.addEventListener("scroll", () => {
   clearTimeout(savePositionTimeout);
-
-  savePositionTimeout = setTimeout(() => {
-    saveReadingPosition();
-  }, 250);
+  savePositionTimeout = setTimeout(saveReadingPosition, 300);
 }, {passive:true});
 
 window.addEventListener("pagehide", saveReadingPosition);
 
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") {
-    saveReadingPosition();
-  }
+  if (document.visibilityState === "hidden") saveReadingPosition();
 });
 
 /* KALDIĞIN YERDEN DEVAM ET */
@@ -1527,11 +1483,10 @@ const savedPosition = getData(READING_KEY, null);
 
 if (
   savedPosition &&
-  savedPosition.chapter === "chapter-0" &&
+  savedPosition.chapter === CHAPTER_ID &&
   savedPosition.y > 100
 ) {
   const resume = document.createElement("button");
-
   resume.type = "button";
   resume.className = "resume-reading";
   resume.textContent = "Kaldığın yerden devam et";
@@ -1539,16 +1494,29 @@ if (
   document.querySelector(".chapter-header").after(resume);
 
   resume.addEventListener("click", () => {
-    window.scrollTo({
-      top:savedPosition.y,
-      behavior:"smooth"
-    });
-
+    window.scrollTo({top:savedPosition.y, behavior:"smooth"});
     resume.remove();
+    showToast("Kaldığın yerden devam ediyorsun.");
   });
 }
 
-/* KOPYALAMA ÖNLEMLERİ */
+/* OKUMA SAYACI
+   Bu sayaç yalnızca bu tarayıcıdaki ziyaretleri tutar.
+   Ortak ve gerçek toplam okunma sayısı için daha sonra sunucu bağlantısı gerekir.
+*/
+
+const LOCAL_READ_KEY = "rstd_local_read_count";
+const LAST_READ_KEY = "rstd_last_read_date";
+const today = new Date().toLocaleDateString("tr-TR");
+
+if (getData(LAST_READ_KEY, "") !== today) {
+  setData(LOCAL_READ_KEY, getData(LOCAL_READ_KEY, 0) + 1);
+  setData(LAST_READ_KEY, today);
+}
+
+/* KOPYALAMAYI ZORLAŞTIRMA
+   Tarayıcıda metnin kopyalanmasını yüzde yüz engellemek mümkün değildir.
+*/
 
 document.addEventListener("contextmenu", event => {
   if (
@@ -1561,14 +1529,10 @@ document.addEventListener("contextmenu", event => {
 });
 
 document.addEventListener("copy", event => {
-  const selection = window.getSelection();
-  const selectedNode = selection?.anchorNode?.parentElement;
-
   if (
     event.target.closest?.(".story") ||
     event.target.closest?.(".chapter-header") ||
-    event.target.closest?.(".quote") ||
-    selectedNode?.closest(".story")
+    event.target.closest?.(".quote")
   ) {
     event.preventDefault();
   }
@@ -1592,12 +1556,18 @@ document.addEventListener("keydown", event => {
   }
 });
 
-/* BÖLÜM KONTROLLERİ */
+/* ESC İLE PANELLERİ KAPAT */
 
-$("previousChapter").disabled = true;
-$("nextChapter").disabled = true;
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closePanel();
+    closeMenu();
+    settingsPopup.classList.remove("open");
+    hideReaderControls();
+  }
+});
 
-/* DIŞ ALANA TIKLAYINCA ÜST MENÜ */
+/* DIŞ ALANA DOKUNUNCA ÜST MENÜ */
 
 document.addEventListener("click", event => {
   const target = event.target;
@@ -1611,7 +1581,8 @@ document.addEventListener("click", event => {
     target.closest(".reader-actions") ||
     target.closest(".comment-panel") ||
     target.closest(".panel-shade") ||
-    target.closest(".paragraph-comment")
+    target.closest(".paragraph-comment") ||
+    target.closest(".resume-reading")
   ) {
     return;
   }
@@ -1623,17 +1594,17 @@ document.addEventListener("click", event => {
     return;
   }
 
-  controlsVisible
-    ? hideReaderControls()
-    : showReaderControls();
+  toggleReaderControls();
 });
 
 /* SAYFA AÇILIŞI */
 
 hideReaderControls();
 updateProgress();
+updateCommentCounts();
+updateVotes();
+updateSaveButton();
 
 </script>
-
 </body>
 </html>
