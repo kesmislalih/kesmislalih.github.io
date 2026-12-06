@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -5,1252 +6,305 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>Yeraltının Kanunu | KESMİSLALİH</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #080808;
-  --panel: #101010;
-  --panel2: #171717;
-  --text: #e9e6e6;
-  --muted: #929092;
-  --accent: #a51b3d;
-  --accent2: #d13b5d;
-  --border: rgba(255,255,255,.09);
-  --story-font: 'Cormorant Garamond', serif;
-  --story-size: 21px;
-}
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scrollbar-color: #54202e #080808;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Montserrat', sans-serif;
-  transition: background .25s, color .25s;
-}
-
-button, input, textarea { font: inherit; }
-button { cursor: pointer; }
-
-body.light {
-  --bg: #f1eeee;
-  --panel: #ffffff;
-  --panel2: #e9e5e5;
-  --text: #242124;
-  --muted: #686268;
-  --border: rgba(0,0,0,.12);
-}
-
-body.cream {
-  --bg: #eee5d6;
-  --panel: #f8f0e3;
-  --panel2: #e8ddcb;
-  --text: #352d27;
-  --muted: #75685d;
-  --border: rgba(70,50,30,.15);
-}
-
-body.black {
-  --bg: #000;
-  --panel: #080808;
-  --panel2: #111;
-  --text: #f4f4f4;
-  --muted: #888;
-  --border: rgba(255,255,255,.1);
-}
-
-button:focus-visible, a:focus-visible, input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--accent2);
-  outline-offset: 3px;
-}
-
-.topbar {
-  position: fixed;
-  z-index: 50;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 58px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-  background: rgba(8,8,8,.94);
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  backdrop-filter: blur(14px);
-  transform: translateY(-110%);
-  transition: transform .3s ease;
-}
-
-.topbar.show { transform: translateY(0); }
-
-.topbar button, .topbar a {
-  color: #eee;
-  background: none;
-  border: 0;
-  text-decoration: none;
-  font-size: 13px;
-}
-
-.topbar-title {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 700;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.top-actions { display: flex; gap: 18px; align-items: center; }
-
-.menu-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.65);
-  z-index: 70;
-  opacity: 0;
-  visibility: hidden;
-  transition: .25s;
-}
-
-.menu-overlay.active { opacity: 1; visibility: visible; }
-
-.side-menu {
-  position: fixed;
-  z-index: 80;
-  top: 0;
-  right: 0;
-  width: min(360px, 88vw);
-  height: 100dvh;
-  overflow-y: auto;
-  padding: 28px 24px;
-  background: #101010;
-  color: #eee;
-  transform: translateX(105%);
-  transition: transform .3s ease;
-  border-left: 1px solid rgba(255,255,255,.1);
-}
-
-.side-menu.active { transform: translateX(0); }
-
-.menu-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 25px;
-}
-
-.menu-head h3 {
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-.menu-close, .popup-close {
-  color: #eee;
-  border: 0;
-  background: none;
-  font-size: 24px;
-}
-
-.menu-cover {
-  width: 100%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  display: block;
-  background: #1b1115;
-  margin-bottom: 20px;
-}
-
-.menu-book-title {
-  font-family: var(--story-font);
-  font-size: 28px;
-  margin: 0 0 7px;
-}
-
-.menu-author {
-  font-size: 10px;
-  color: #aaa;
-  letter-spacing: 3px;
-  margin-bottom: 25px;
-}
-
-.menu-chapter {
-  display: block;
-  width: 100%;
-  text-align: left;
-  color: #eee;
-  background: #191919;
-  border: 1px solid rgba(255,255,255,.08);
-  padding: 15px;
-  margin: 9px 0;
-  font-size: 12px;
-}
-
-.menu-chapter.active { border-color: var(--accent); }
-
-.reader {
-  width: min(790px, calc(100% - 38px));
-  margin: 0 auto;
-  padding: 42px 0 125px;
-}
-
-.book-intro {
-  text-align: center;
-  padding: 30px 0 42px;
-}
-
-.cover {
-  display: block;
-  width: min(310px, 78%);
-  aspect-ratio: 3/4;
-  object-fit: cover;
-  margin: 0 auto 30px;
-  background: #171014;
-  box-shadow: 0 18px 55px rgba(0,0,0,.45);
-}
-
-.book-kicker {
-  color: var(--accent2);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.book-intro h1 {
-  font-family: var(--story-font);
-  font-size: clamp(34px, 7vw, 53px);
-  font-weight: 500;
-  line-height: 1.05;
-  margin: 0;
-}
-
-.book-author {
-  margin-top: 13px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 4px;
-}
-
-.book-description {
-  max-width: 480px;
-  margin: 24px auto 0;
-  color: var(--muted);
-  font-family: var(--story-font);
-  font-size: 18px;
-  font-style: italic;
-  line-height: 1.6;
-}
-
-.song-box {
-  width: min(460px, 100%);
-  margin: 28px auto 0;
-  padding: 16px 19px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  text-align: left;
-  background: var(--panel);
-  border: 1px solid var(--border);
-}
-
-.song-info small {
-  display: block;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-bottom: 6px;
-}
-
-.song-info strong {
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.song-link {
-  color: #fff;
-  text-decoration: none;
-  background: var(--accent);
-  padding: 10px 13px;
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-.intro-divider {
-  width: 45px;
-  height: 1px;
-  background: var(--accent);
-  margin: 42px auto 0;
-}
-
-.chapter-heading {
-  text-align: center;
-  padding: 10px 0 35px;
-}
-
-.chapter-number {
-  color: var(--accent2);
-  font-size: 9px;
-  letter-spacing: 4px;
-  font-weight: 700;
-}
-
-.chapter-heading h2 {
-  font-family: var(--story-font);
-  font-weight: 500;
-  font-size: 34px;
-  margin: 12px 0 7px;
-}
-
-.chapter-date {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.story {
-  font-family: var(--story-font);
-  font-size: var(--story-size);
-  line-height: 1.9;
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-
-.story p {
-  margin: 0 0 23px;
-  text-align: left;
-}
-
-.story .opening-quote {
-  text-align: center;
-  font-size: 25px;
-  line-height: 1.5;
-  margin: 0 auto 24px;
-  color: var(--text);
-}
-
-.story .story-date {
-  text-align: center;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 38px;
-  color: var(--muted);
-}
-
-.story-break {
-  text-align: center;
-  color: var(--accent);
-  letter-spacing: 8px;
-  margin: 42px 0;
-}
-
-.paragraph-tools {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: -12px;
-  margin-bottom: 22px;
-}
-
-.paragraph-comment {
-  color: var(--muted);
-  background: transparent;
-  border: 0;
-  padding: 5px 0 5px 12px;
-  font-size: 10px;
-}
-
-.paragraph-comment:hover { color: var(--accent2); }
-
-.chapter-end {
-  text-align: center;
-  padding: 45px 0 20px;
-  color: var(--muted);
-  font-family: var(--story-font);
-  font-style: italic;
-  font-size: 19px;
-}
-
-.progress-wrap {
-  position: fixed;
-  z-index: 40;
-  bottom: 64px;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: rgba(255,255,255,.12);
-}
-
-.progress-bar {
-  height: 100%;
-  width: 0%;
-  background: var(--accent2);
-}
-
-.bottom-bar {
-  position: fixed;
-  z-index: 45;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 64px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(18px, 6vw, 55px);
-  background: rgba(8,8,8,.97);
-  border-top: 1px solid rgba(255,255,255,.08);
-  backdrop-filter: blur(12px);
-}
-
-.bottom-action {
-  min-width: 45px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  color: #ddd;
-  border: 0;
-  background: none;
-  font-size: 17px;
-}
-
-.bottom-action span {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 8px;
-  letter-spacing: 1px;
-  color: #aaa;
-}
-
-.bottom-action.active { color: var(--accent2); }
-
-.popup {
-  position: fixed;
-  z-index: 100;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%,-46%);
-  width: min(370px, calc(100% - 35px));
-  padding: 24px;
-  background: #151515;
-  color: #eee;
-  border: 1px solid rgba(255,255,255,.12);
-  box-shadow: 0 20px 70px rgba(0,0,0,.5);
-  opacity: 0;
-  visibility: hidden;
-  transition: .2s;
-}
-
-.popup.active {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%,-50%);
-}
-
-.popup h3 {
-  font-family: var(--story-font);
-  font-size: 26px;
-  font-weight: 500;
-  margin: 0 0 20px;
-}
-
-.popup-close {
-  position: absolute;
-  top: 12px;
-  right: 15px;
-}
-
-.popup-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: rgba(0,0,0,.65);
-  opacity: 0;
-  visibility: hidden;
-  transition: .2s;
-}
-
-.popup-overlay.active { opacity: 1; visibility: visible; }
-
-.theme-options {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 8px;
-  margin-bottom: 22px;
-}
-
-.theme-option {
-  height: 48px;
-  border: 1px solid #555;
-  cursor: pointer;
-}
-
-.theme-option.selected { outline: 2px solid var(--accent2); outline-offset: 2px; }
-
-.font-control {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.font-control button {
-  color: #eee;
-  background: #292929;
-  border: 1px solid #444;
-  width: 43px;
-  height: 38px;
-  font-size: 17px;
-}
-
-.font-control span { font-size: 12px; }
-
-.panel {
-  position: fixed;
-  z-index: 85;
-  top: 0;
-  right: 0;
-  width: min(440px, 100%);
-  height: 100dvh;
-  padding: 25px 20px 35px;
-  overflow-y: auto;
-  background: #101010;
-  color: #eee;
-  transform: translateX(105%);
-  transition: transform .3s ease;
-  border-left: 1px solid rgba(255,255,255,.1);
-}
-
-.panel.active { transform: translateX(0); }
-
-.panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255,255,255,.1);
-  margin-bottom: 20px;
-}
-
-.panel-head h3 {
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.panel-close {
-  color: #eee;
-  background: none;
-  border: 0;
-  font-size: 25px;
-}
-
-.comment-form input, .comment-form textarea {
-  display: block;
-  width: 100%;
-  margin: 0 0 10px;
-  padding: 12px;
-  color: #eee;
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 0;
-  font-size: 12px;
-}
-
-.comment-form textarea { min-height: 95px; resize: vertical; }
-
-.primary-btn {
-  width: 100%;
-  padding: 13px;
-  border: 0;
-  color: white;
-  background: var(--accent);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.comment-list { margin-top: 24px; }
-
-.comment-item {
-  padding: 15px 0;
-  border-bottom: 1px solid rgba(255,255,255,.1);
-}
-
-.comment-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  color: #999;
-  font-size: 9px;
-  margin-bottom: 8px;
-}
-
-.comment-name { color: #eee; font-weight: 700; font-size: 11px; }
-.comment-text { font-family: var(--story-font); font-size: 17px; line-height: 1.5; }
-.comment-buttons { display: flex; gap: 14px; margin-top: 10px; }
-.comment-buttons button {
-  color: #aaa;
-  background: none;
-  border: 0;
-  padding: 0;
-  font-size: 9px;
-}
-
-.reply-list { margin: 13px 0 0 14px; padding-left: 12px; border-left: 1px solid #633044; }
-
-.empty-comments {
-  color: #999;
-  font-size: 12px;
-  text-align: center;
-  padding: 30px 0;
-}
-
-@media (max-width: 600px) {
-  .reader { width: calc(100% - 38px); padding-top: 28px; }
-  .book-intro { padding-top: 22px; }
-  .cover { width: min(270px, 78%); }
-  .story { font-size: calc(var(--story-size) - 1px); line-height: 1.85; }
-  .story .opening-quote { font-size: 22px; }
-  .topbar { padding: 0 14px; }
-  .topbar-title { font-size: 9px; letter-spacing: 1px; }
-  .bottom-bar { gap: 19px; }
+:root{
+  --bg:#080808;
+  --text:#f2f2f2;
+  --muted:#999;
+  --accent:#a51b3d;
+  --line:#292929;
+  --panel:#111;
+  --story-font-size:19px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Montserrat,sans-serif;
+  transition:background .2s,color .2s;
+}
+body.panel-open{overflow:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px
+}
+.page{width:min(100%,780px);margin:auto;padding:30px 25px 125px}
+
+/* ÜST MENÜ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:65px;display:flex;align-items:center;gap:16px;
+  padding:0 20px;background:rgba(8,8,8,.97);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(12px);
+  opacity:0;visibility:hidden;transform:translateY(-100%);
+  transition:.22s;
+}
+.topbar.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.topbar a{color:var(--text);text-decoration:none}
+.back-link{font-size:27px;line-height:1;flex-shrink:0}
+.topbar-title{
+  flex:1;min-width:0;font-size:13px;font-weight:800;
+  letter-spacing:1.4px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;
+}
+.settings-button,.menu-button{
+  flex-shrink:0;border:0;background:transparent;color:var(--text);
+}
+.settings-button{color:var(--accent);font:bold italic 27px Georgia,serif;padding:5px}
+.menu-button{font-size:26px;padding:5px}
+
+/* BÖLÜM MENÜSÜ */
+.menu-shade{
+  position:fixed;inset:0;z-index:140;background:#000b;
+  opacity:0;visibility:hidden;transition:.22s;
+}
+.menu-shade.visible{opacity:1;visibility:visible}
+.chapter-menu{
+  position:fixed;top:0;right:0;bottom:0;z-index:150;
+  width:min(390px,88vw);padding:18px 22px 35px;
+  overflow-y:auto;background:#111;color:#f2f2f2;
+  border-left:1px solid #292929;
+  transform:translateX(105%);transition:transform .25s ease;
+}
+.chapter-menu.open{transform:translateX(0)}
+.menu-close{
+  display:block;margin-left:auto;padding:3px 8px;
+  border:0;background:none;color:#f2f2f2;font-size:30px;
+}
+.menu-cover{
+  display:block;width:145px;height:205px;margin:10px auto 20px;
+  object-fit:cover;border-radius:4px;box-shadow:0 8px 25px #0009;
+}
+.menu-book-title{
+  text-align:center;font-size:20px;font-weight:800;
+  letter-spacing:1px;line-height:1.5;
+}
+.menu-author{text-align:center;color:#aaa;font-size:13px;margin-top:8px}
+.menu-divider{height:1px;background:#292929;margin:30px -22px 20px}
+.menu-heading{color:#aaa;font-size:11px;letter-spacing:2px;margin:15px 0}
+.chapter-link{
+  display:block;padding:16px 12px;border-bottom:1px solid #292929;
+  color:#eee;text-decoration:none;font-size:14px;
+}
+.chapter-link.active{
+  color:var(--accent);background:#a51b3d18;
+  border-left:3px solid var(--accent);padding-left:19px;
+}
+
+/* YAZI AYARLARI */
+.settings-popup{
+  display:none;position:fixed;top:75px;right:14px;z-index:160;
+  width:min(370px,calc(100vw - 28px));padding:21px;
+  background:#111;color:#eee;border:1px solid #292929;
+  border-radius:10px;box-shadow:0 12px 35px #0009;
+}
+.settings-popup.open{display:block}
+.settings-section+.settings-section{margin-top:23px}
+.settings-section p{margin:0 0 13px;color:#aaa;font-size:12px}
+.color-options{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.color-swatch{
+  height:49px;border:2px solid #393939;border-radius:7px;
+  position:relative;
+}
+.color-swatch.active{border:3px solid var(--accent)}
+.font-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.font-controls button{
+  min-height:48px;background:#202020;color:#eee;
+  border:1px solid #393939;border-radius:7px;font-size:18px;
+}
+
+/* KİTAP GİRİŞİ */
+.intro{
+  text-align:center;min-height:100vh;display:flex;
+  flex-direction:column;justify-content:center;align-items:center;
+  gap:22px;padding-top:45px;
+}
+.dedication{
+  max-width:600px;margin:0;font-size:clamp(17px,4.5vw,23px);
+  line-height:1.8;color:#d4d4d4;font-style:italic;
+}
+.intro-image{
+  display:block;width:100%;max-width:520px;height:auto;
+  margin:10px auto;object-fit:cover;
+}
+.book-title{text-transform:uppercase;letter-spacing:5px;line-height:1.6;font-weight:800}
+.book-title small{display:block;color:var(--accent);font-size:14px;letter-spacing:6px}
+.book-title h1{margin:0;font-size:clamp(24px,6vw,38px)}
+.ornament{
+  color:var(--accent);font-size:17px;letter-spacing:3px;
+  line-height:2;overflow-wrap:anywhere;margin:15px 0;
+}
+.audio-player{width:min(100%,420px);margin:8px auto}
+.audio-player iframe{display:block;width:100%;border:0;border-radius:12px}
+
+/* BÖLÜM BAŞLIĞI */
+.chapter-header{text-align:center;margin:70px 0 55px}
+.chapter-number{
+  color:var(--accent);font-size:13px;letter-spacing:6px;
+  font-weight:800;margin-bottom:22px;
+}
+.chapter-header h2{
+  font-size:clamp(23px,5.5vw,36px);font-weight:800;
+  letter-spacing:4px;line-height:1.5;text-transform:uppercase;margin:0;
+}
+.chapter-header:after{
+  content:"";display:block;height:1px;background:var(--line);margin-top:38px;
+}
+
+/* ALINTILAR VE HİKÂYE */
+.quote{
+  text-align:center;font-size:var(--story-font-size);
+  font-style:italic;line-height:1.8;margin:55px 0 35px;
+}
+.quote strong{font-weight:800}
+.story{margin-top:55px}
+.paragraph-wrap{position:relative;padding-bottom:30px}
+.paragraph{
+  position:relative;margin:0;padding-right:43px;
+  font-size:var(--story-font-size);font-weight:500;
+  line-height:1.95;white-space:pre-line;overflow-wrap:anywhere;
+}
+.paragraph.emphasis{font-weight:700;font-style:italic}
+.paragraph.selected{background:#a51b3d20;border-radius:5px}
+.paragraph-comment{
+  position:absolute;right:0;top:1px;min-width:35px;min-height:32px;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  border:0;background:transparent;color:var(--accent);font-size:14px;
+}
+.paragraph-comment .comment-symbol{font-size:19px}
+.paragraph-comment .comment-number{font-size:12px}
+.story-ornament{text-align:center;color:var(--accent);font-size:23px;margin:38px 0 48px}
+
+/* ALT İŞLEM ÇUBUĞU */
+.reader-actions{
+  position:fixed;left:0;right:0;bottom:0;z-index:110;
+  display:flex;justify-content:space-around;align-items:center;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(8,8,8,.98);border-top:1px solid var(--line);
+}
+.reader-action{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;min-width:58px;min-height:48px;
+  padding:3px 8px;border:0;background:transparent;
+  color:#bbb;font-size:10px;transition:.2s;
+}
+.reader-action:active{transform:scale(.93)}
+.reader-action .action-icon{font-size:25px;line-height:1.2;color:var(--accent)}
+.reader-action.active{color:var(--accent)}
+.vote-action{min-width:65px}
+.vote-action .action-icon{font-size:30px}
+.vote-action .vote-total{font-size:11px;color:#ddd;font-weight:700}
+
+/* OKUMA İLERLEMESİ */
+.reader-progress{
+  position:fixed;left:0;right:0;bottom:75px;z-index:100;
+  padding:12px 20px 14px;background:rgba(8,8,8,.97);
+  border-top:1px solid var(--line);opacity:0;visibility:hidden;
+  transform:translateY(100%);transition:.22s;
+}
+.reader-progress.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:9px}
+.progress-info strong{color:var(--text)}
+#progressSlider{display:block;width:100%;height:5px;margin:0;accent-color:var(--accent)}
+.progress-buttons{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.progress-buttons button{border:0;background:transparent;color:var(--text);font-size:11px;padding:5px}
+.progress-buttons button:disabled{opacity:.3}
+.progress-buttons span{font-size:10px;color:var(--muted)}
+
+/* YORUM PANELİ */
+.panel-shade{
+  position:fixed;inset:0;z-index:300;background:#000c;
+  opacity:0;visibility:hidden;transition:.25s;
+}
+.panel-shade.open{opacity:1;visibility:visible}
+.comment-panel{
+  position:fixed;top:0;right:0;bottom:0;z-index:310;
+  width:min(650px,100%);background:#101010;color:#eee;
+  border-left:1px solid #303030;transform:translateX(105%);
+  transition:transform .3s ease;display:flex;flex-direction:column;
+}
+.comment-panel.open{transform:translateX(0)}
+.panel-header{
+  flex-shrink:0;min-height:70px;display:flex;align-items:center;
+  justify-content:space-between;padding:14px 22px;border-bottom:1px solid #292929;
+}
+.panel-title{font-size:13px;font-weight:800;letter-spacing:1.5px}
+.panel-close{width:40px;height:40px;border:0;background:transparent;color:#eee;font-size:31px}
+.panel-content{flex:1;overflow-y:auto;padding:23px}
+.panel-quote{
+  padding:17px;margin-bottom:24px;background:#a51b3d18;
+  border-left:3px solid var(--accent);color:#ddd;
+  font-size:13px;line-height:1.9;white-space:pre-wrap;
+}
+.panel-section-title{font-size:11px;color:#aaa;letter-spacing:2px;margin:22px 0 10px}
+.panel-comment-list{display:flex;flex-direction:column}
+.panel-empty{color:#888;font-size:13px;padding:20px 0}
+.comment-item{display:flex;gap:11px;padding:14px 0;border-bottom:1px solid #292929}
+.comment-avatar{
+  flex-shrink:0;width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#292929;color:#ccc;font-size:14px;font-weight:700;
+}
+.comment-body{flex:1;min-width:0}
+.comment-user{font-weight:800;font-size:12px;margin-bottom:6px}
+.comment-text{color:#ddd;font-size:13px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.comment-meta{display:flex;flex-wrap:wrap;gap:13px;color:#888;font-size:10px;margin-top:9px}
+.comment-action{border:0;padding:0;background:transparent;color:#999;font-size:10px}
+.comment-action.liked{color:var(--accent)}
+.comment-form{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+.comment-form input,.comment-form textarea{
+  width:100%;padding:12px 14px;color:#eee;background:#202020;
+  border:1px solid #393939;border-radius:8px;outline:none;font-size:13px;
+}
+.comment-form textarea{min-height:85px;resize:vertical}
+.comment-form button{
+  align-self:flex-end;padding:11px 20px;border:0;
+  border-radius:25px;background:var(--accent);color:white;
+}
+.comment-status{color:#aaa;font-size:11px;min-height:15px}
+.reply-box{display:none;margin-top:10px;gap:7px}
+.reply-box.open{display:flex}
+.reply-box input{
+  flex:1;min-width:0;padding:9px 12px;background:#202020;color:#eee;
+  border:1px solid #393939;border-radius:20px;outline:none;
+}
+.reply-box button{border:0;background:transparent;color:var(--accent)}
+
+/* KALDIĞIN YERDEN DEVAM */
+.resume-reading{
+  display:block;margin:15px auto;padding:12px 18px;
+  color:#fff;background:var(--accent);border:0;border-radius:25px;
+}
+
+/* BİLGİ MESAJI */
+.toast{
+  position:fixed;left:50%;bottom:90px;z-index:500;
+  transform:translate(-50%,15px);opacity:0;visibility:hidden;
+  background:#242424;color:#fff;border:1px solid #444;
+  border-radius:25px;padding:11px 17px;font-size:12px;
+  transition:.2s;max-width:calc(100vw - 30px);text-align:center;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* METİN SEÇİMİ */
+.story,.chapter-header,.quote{-webkit-user-select:none;user-select:none}
+.comment-panel,.comment-panel *{-webkit-user-select:text;user-select:text}
+
+/* MOBİL */
+@media(max-width:480px){
+  .page{padding:24px 21px 120px}
+  .topbar{gap:10px;padding:0 14px}
+  .topbar-title{font-size:12px}
+  .paragraph{padding-right:38px}
+  .paragraph-wrap{padding-bottom:27px}
+  .settings-popup{top:68px;padding:19px 16px}
+  .menu-cover{width:135px;height:190px}
+  .panel-header{min-height:64px}
+  .panel-content{padding:17px}
+  .reader-action{min-width:49px}
 }
 </style>
 </head>
-
-<body>
-
-<div class="topbar" id="topbar">
-  <a href="index.html" aria-label="Ana sayfa">←</a>
-  <div class="topbar-title">YERALTININ KANUNU</div>
-  <div class="top-actions">
-    <button onclick="openPopup('settingsPopup')" aria-label="Okuma ayarları">Aa</button>
-    <button onclick="openMenu()" aria-label="Bölüm menüsü">☰</button>
-  </div>
-</div>
-
-<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
-
-<aside class="side-menu" id="sideMenu">
-  <div class="menu-head">
-    <h3>Kitap menüsü</h3>
-    <button class="menu-close" onclick="closeMenu()">×</button>
-  </div>
-  <img class="menu-cover" src="yk-kapak.png" alt="Yeraltının Kanunu kitap kapağı">
-  <h2 class="menu-book-title">Yeraltının Kanunu</h2>
-  <div class="menu-author">KESMİSLALİH</div>
-  <button class="menu-chapter active" onclick="goToChapter()">01 — Yeraltında Kanunlar</button>
-</aside>
-
-<div class="popup-overlay" id="popupOverlay" onclick="closePopups()"></div>
-
-<section class="popup" id="settingsPopup">
-  <button class="popup-close" onclick="closePopups()">×</button>
-  <h3>Okuma ayarları</h3>
-  <p style="font-size:10px;color:#aaa;letter-spacing:1px;">GÖRÜNÜM</p>
-  <div class="theme-options">
-    <button class="theme-option selected" style="background:#080808" onclick="setTheme('dark',this)" aria-label="Koyu tema"></button>
-    <button class="theme-option" style="background:#f1eeee" onclick="setTheme('light',this)" aria-label="Açık tema"></button>
-    <button class="theme-option" style="background:#eee5d6" onclick="setTheme('cream',this)" aria-label="Krem tema"></button>
-    <button class="theme-option" style="background:#000" onclick="setTheme('black',this)" aria-label="Siyah tema"></button>
-  </div>
-  <p style="font-size:10px;color:#aaa;letter-spacing:1px;">YAZI BOYUTU</p>
-  <div class="font-control">
-    <button onclick="changeFont(-1)">A−</button>
-    <span id="fontSizeLabel">21 px</span>
-    <button onclick="changeFont(1)">A+</button>
-  </div>
-</section>
-
-<section class="panel" id="commentsPanel">
-  <div class="panel-head">
-    <h3 id="commentPanelTitle">Bölüm yorumları</h3>
-    <button class="panel-close" onclick="closePanel()">×</button>
-  </div>
-  <form class="comment-form" id="commentForm">
-    <input id="commentName" maxlength="30" placeholder="Adın" required>
-    <textarea id="commentText" maxlength="1000" placeholder="Yorumunu yaz..." required></textarea>
-    <button class="primary-btn" type="submit">YORUMU GÖNDER</button>
-  </form>
-  <div class="comment-list" id="commentList"></div>
-  </section>
-  <main class="reader">
-
-  <section class="book-intro">
-    <img class="cover" src="yk-kapak.png" alt="Yeraltının Kanunu kitap kapağı">
-
-    <div class="book-kicker">KESMİSLALİH'İN KALEMİNDEN</div>
-    <h1>Yeraltının Kanunu</h1>
-    <div class="book-author">KESMİSLALİH</div>
-
-    <p class="book-description">
-      Yeraltında kanunlar yazılmaz, kazınırdı.
-    </p>
-
-    <div class="song-box">
-      <div class="song-info">
-        <small>BU BÖLÜMÜN ŞARKISI</small>
-        <strong>Zeki Arkun — Ayrılıyoruz</strong>
-      </div>
-      <a class="song-link"
-         href="https://open.spotify.com/search/Zeki%20Arkun%20Ayr%C4%B1l%C4%B1yoruz"
-         target="_blank" rel="noopener noreferrer">DİNLE ↗</a>
-    </div>
-
-    <div class="intro-divider"></div>
-  </section>
-
-  <section id="chapter1">
-    <header class="chapter-heading">
-      <div class="chapter-number">BÖLÜM 01</div>
-      <h2>Yeraltında Kanunlar</h2>
-      <div class="chapter-date">6 ARALIK 2025</div>
-    </header>
-
-    <article class="story" id="storyContent">
-
-      <p class="opening-quote"><strong>❝Yeraltında kanunlar yazılmaz, kazınırdı.❞</strong></p>
-
-      <p class="story-date"><strong>6 Aralık 2025</strong></p>
-
-      <p>Karanlık en alaca tonuna bulaşmış bir vaziyetteyken etrafta ışıktan tek bir zerre bile yoktu.</p>
-
-      <p>Bulunduğum ortamda bir yerlerdd açık olmalı ki soğuk ayaz sürekli içeri vurup duruyordu. Ve bu da benim titreyip durmama neden oluyordu.</p>
-
-      <p>Aynı zamanda bir ritim oluşturmuş hâlde akan su damlaları sinir bozucu bir hâle gelmişti. Misofonim tetiklenirken etrafta deli gibi bir ışık yansıması arıyordum.</p>
-
-      <p>Cenin pozisyonunda yattığım ıslak yerden kendimi zorla kaldırarak oturmayı başardım. Yavaşça ayağa kalkarak etrafı tanımak istedim.</p>
-
-      <p>Uzun süredir baygın olduğumdan adımlarım karmaşık bir şekilde hareket halindeyken bağlı ellerimi uzatıp etraftaki nemli ve büyük duvara dokunuyordum.</p>
-
-      <p>Belki bir çıkış yolu bulabilme amacıyla büyük alanı tanımaya çalışıyordum ama hayır. Buradan çıkış yoktu sanki.</p>
-
-      <p>Aklım yaşadığım anların silsilesini kısaca özet göndermiş gibi aklımda canlanınca irkildim. Okula giderken arabamın önünün kesilmesi, benim bayılmam, yüzünü dahi görmediğim adamlar tarafından dayak yemek ve saatlerdir burada olmamın nedenini hâlâ anlayabilmiş durumda değildim.</p>
-
-      <p>İçimde yer edinip bulunan sanrılar bir türlü dağılmıyordu. Gözlerime sanki kara bir perde inmiş hiçbir şey görmediği hâlde başımı etrafı kontrol ediyordum. Kalbim, paslanmış ruhuma rağmen atarken daha önce ölüme bu kadar yaklaştığımı hatırlamıyordum.</p>
-
-      <p>Üzerim yağan yağmur sebebinden ıslaktı. Yerler de aynı şekilde. Islak zeminde yürürken damlayan su damlaların sesi rahatsızlığımı daha da arttırıyordu ve kulaklarımı kapatamamam beynimin işlevlerini yitirmesine sebep oluyordu.</p>
-
-      <p>Adımlarımı hızlandırarak aceleyle bu dokunduğum duvarın sonuna varmayı planlıyordum.</p>
-
-      <p>Ama bir hataydı.</p>
-
-      <p>Ayaklarıma saplanan küçük,sivri ve can yakan bir madde ile çığlığım etrafta yankılandı. Yanıcı bir maddenin üzerine basmıştım sanki. Bu sebepten ki dengede duramadım, zaten bağlı ellerim de izin vermiyordu bu duruma. Dengemi kaybedip yere sert bir şekilde düştüğümde çığlığım duvarlarda yankılandı.</p>
-
-      <p>Vücudumu yakan parçalar sanki derimde yeni izlerin oluşuna şahit oluyordu. Etimin çıkardığı iğrenç koku ve kanın metalik kokusunu burnumda solurken ayağa kalkışım daha da zorlanıyordu.</p>
-
-      <p>Kalkmaya çalıştığımda yerdekilerin daha fazlası vücuduma saplandı. Hatta daha derine battı. Az önceki çığlığımın neredeyse iki katı dudaklarımdan dönüldüğünde yoğun acı miktarından gözlerim dolmuştu.</p>
-
-      <p>"İçeriden bir ses geldi!" Kalın bir sesin yakınlarda olduğunu idrak edebilecek durumdaydım. Şimdilik.</p>
-
-      <p>Odanın nerede olduğunu bile bilmediğim kapısı zorlandı. Tam olarak üç kere zorlandığı da kilidi gevşeyip yere sertçe düştü.</p>
-
-      <p>Korku ve irkilme duyularım aldığım hasar yüzünden kaybolmuştu. Hissiz bir</p>
-
-      <p>Hissizliğin içinde, ellerinde fenerle gelen adamların Türk askeri üzerlerindeki kamuflajdan ve aralarında Türkçe konuşmalarından belli oluyordu.</p>
-
-      <p>Ama konuştuklarının yalnızca Türkçe olduğunu anlayabiliyordum. Konuştukları cümlelerdeki kelimelerin ne anlama geldiğini beynim anlama yetisini yavaş yavaş kaybettiği için söyledikleri sadece kulağıma laf kalabalığı yapıyordu.</p>
-
-      <p>Ellerindeki feneri bana yönelttikleri de yarı baygın gözlerime vurdu yoğun ışık. Işığın parlaklığı gözlerimi yakarken kolumu kaldırıp gözüme vuran ışığı engelleyecek gücüm dahi kalmamıştı.</p>
-
-      <p>Uzun boylu birinin benim üzerime doğru geldiğini gördüm. Saçları ne çok uzun, ne de çok kısaydı. Yüz hatları ve fiziksel özelliklerini ayırt edemiyordum.</p>
-
-      <p>Eğilip bana yaklaştığında elindeki fenerle beni ve yerdeki bana bayan cam yığınını inceliyordu. Ağzına bağladığı haki yeşili peçeden dudaklarının izi görünüyordu. Cebinden telsizini çıkarıp dudaklarına yaklaştırdı. Konuşmaya başladığında peçenin altındaki dudakları hareket etmeye başladı. "Komutanım, camlara saplanmış. Durum kritik olabilir. Camların üzerinde renkli bir sıvı var. Zehir olması yüksek bir ihtimalde."</p>
-
-      <p>Susup karşıyı dinledi. Dinledikten sonra bana bakarak "Sanmıyorum, gözleri çok baygın bakıyor. Algılamıyor olabilir." dedi. Elini nabzımın üzerine bastırıp nabzımı ölçmeye başladı. "Nabız normalin altında."</p>
-
-      <p>Karşıyı dinledi konuşmasını bitirdikten sonra. Karşıdaki dediklerini bitirdikten sonra "Ne yapmamı istersiniz?" dedi.</p>
-
-      <p>Karşıyı dinledi tekrar. Duyduklarına karşılık başını sallayıp telsizi kapatıp cebine yerleştirdi. Birkaç isim çağırdı ama pek anlayamadım isimleri.</p>
-
-      <p>Onlar da teker teker gelip adamın verdiği emirleri dinledi. Algılarımın hepsi kapanmak üzereydi. Acele etmeleri gerekti.</p>
-
-      <p>Az önceki başımda duran adam yanıma gelip beni kucağına almaya kalkıştı. Dudaklarımdan çıkan inleme sesi onu durdurdu. Beni kaldırınca vücudumda bulunan camlar daha da battı bedenime. Gözlerimden süzülen yaşlar onu durdurdu.</p>
-
-      <p>"İyi misin?"</p>
-
-      <p>Başımı zoraki bir şekilde salladım.</p>
-
-      <p>Beni bu sefer daha yavaş kaldırdı. Yüzüm buluştuğunda özür dileyen bir ifadeyle gözlerime bakmıştı.</p>
-
-      <p>Başım göğsüne yaslandığında burnuma barut kokusuna karışık değişik ama güzel bir koku geldi. Bu koku hem genzimi yakıyordu hem de daha da koklama isteği getiriyordu.</p>
-
-      <p>Onu kokladığımı görünce uzaklaştırdı beni kendinden. Koku hafızası diye bir şey vardı. Bir asker olduğu için beni kendinden uzaklaştırması doğal bir olaydı. Onu tanımamam gerekti. Kokusundan bile.</p>
-
-      <p>Derin nefes verip başıma neler geleceğini bilmeyerek, düşünmeyerek gözlerimi kapadım sonunda. Sırtıma batan camlar yüzünden rahat değildim ama o camlarda ne varsa uyku veya baygınlık adı her neyse beni esir almıştı.</p>
-
-      <div class="story-break">* * *</div>
-
-      <p>Gözlerim saatler sonra farklı bir koku hissettim. Nem ve kan değil, hastane kokuyordu.</p>
-
-      <p>Ama yine de bulunduğum ortamda tekrar eden sesler vardı. Sarkaçlı saatin her saniyede tik tak sesleri, nabız kontrol cihazından gelen dit dit sesleri beni yeni bir krize sokmaya çalışıyordu sanki.</p>
-
-      <p>Gözlerimi açmamıştım ama duyma algılarım çalışmaya yavaş yavaş başlamıştı.</p>
-
-      <p>Yakınlardan gelen bir ses vardı. Ses tanıdık değildi. "Bu yaşadıklarını unutması gerek doktor. O gördüklerini rüya zannetmesi gerek. Bunun için ne yapabiliriz?"</p>
-
-      <p>Kadın doktorun sesi "Yaşadıklarını unutturamayız. Hafıza kaybı işlemi gibi bir tedavimiz yok maalesef. Ama rüya veya hayal gördüğüne inandırabiliriz. Psikologla konuşabilirim." dedikten sonra sesler boğuklaştı ve bir süre sonra kızgın bir ses yankılandı.</p>
-
-      <p>"Kıza baksana oğlum! Çağrı, Çağrı diye sayıklayıp duruyor. Belli ki ölmüş sayıkladığı kişi. Karşısına sen çıkacaksın ve o da senin boynuna atlayıp vatan hainiyim ben diyerek mi atlayacak?" Katı, itiraz kabul etmeyen ve kalın bir ses tonuydu. Bir uyarı veriyordu sanki.</p>
-
-      <p>Başka bir ses "İyi, ben de Çağrı olarak çıkarım karşısına. Madem ölmüş çocuk, ölmediğini ispat edersem olur biter bu iş." dediğinde diğer ses daha da sinirlenerek devam etti konuşmasına.</p>
-
-      <p>"Olmaz oğ-" derken devamını dinleyemedim. Açık kapıdan içeri giren hemşire ardından kapıyı kapatınca sesler boğuklaştı. Boğuk sesler kadar çok merak etsem de uyandığımı görürlerse onları dinlediğimi anlarlardı</p>
-
-      <p>Biten serumumu yenileyip dışarı çıktı. Arkasından kapıyı tekrar kapayınca yavaşvça gözlerimi açtım. Burası bembeyaz bir odaydı.</p>
-
-      <p>Konuştukları konular, yaptıkları planların aslı ne içindi bilmiyordum ama doğruluğundan emin olduğum tek şey benim bir vatan haini olmamamdı...</p>
-
-      <div class="chapter-end">— Bölüm sonu —</div>
-    </article>
-  </section>
-</main>
-
-<div class="progress-wrap">
-  <div class="progress-bar" id="progressBar"></div>
-</div>
-
-<nav class="bottom-bar">
-  <button class="bottom-action" id="voteButton" onclick="voteBook()">
-    ♡ <span id="voteLabel">OY VER</span>
-  </button>
-  <button class="bottom-action" onclick="openComments('chapter')">
-    ☰ <span>YORUMLAR</span>
-  </button>
-  <button class="bottom-action" onclick="shareBook()">
-    ↗ <span>PAYLAŞ</span>
-  </button>
-  <button class="bottom-action" id="saveButton" onclick="toggleSave()">
-    ☆ <span id="saveLabel">KAYDET</span>
-  </button>
-</nav>
-<script>
-const YK = {
-  comments: "yk_comments",
-  vote: "yk_voted",
-  saved: "yk_saved",
-  font: "yk_font",
-  theme: "yk_theme",
-  position: "yk_position",
-  reads: "yk_reads"
-};
-
-let activeScope = "chapter";
-let activeParagraph = null;
-let fontSize = Number(localStorage.getItem(YK.font)) || 21;
-
-const $ = id => document.getElementById(id);
-
-function readData(key, fallback) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function saveData(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
-}
-
-/* ÜST MENÜ */
-
-function showTopbar() {
-  $("topbar").classList.add("show");
-}
-
-function hideTopbar() {
-  $("topbar").classList.remove("show");
-}
-
-let lastScroll = 0;
-
-window.addEventListener("scroll", () => {
-  const current = window.scrollY;
-
-  if (current < 80) {
-    hideTopbar();
-  } else if (current < lastScroll) {
-    showTopbar();
-  } else {
-    hideTopbar();
-  }
-
-  lastScroll = current;
-  updateProgress();
-  saveReadingPosition();
-});
-
-/* BÖLÜM MENÜSÜ */
-
-function openMenu() {
-  $("sideMenu").classList.add("active");
-  $("menuOverlay").classList.add("active");
-}
-
-function closeMenu() {
-  $("sideMenu").classList.remove("active");
-  $("menuOverlay").classList.remove("active");
-}
-
-function goToChapter() {
-  closeMenu();
-  $("chapter1").scrollIntoView({ behavior: "smooth" });
-}
-
-/* OKUMA AYARLARI */
-
-function openPopup(id) {
-  closePopups();
-  $("popupOverlay").classList.add("active");
-  $(id).classList.add("active");
-}
-
-function closePopups() {
-  document.querySelectorAll(".popup").forEach(p => p.classList.remove("active"));
-  $("popupOverlay").classList.remove("active");
-}
-
-function changeFont(amount) {
-  fontSize = Math.min(30, Math.max(16, fontSize + amount));
-  document.documentElement.style.setProperty("--story-size", fontSize + "px");
-  $("fontSizeLabel").textContent = fontSize + " px";
-  localStorage.setItem(YK.font, fontSize);
-}
-
-function setTheme(theme, button) {
-  document.body.classList.remove("light", "cream", "black");
-  if (theme !== "dark") document.body.classList.add(theme);
-
-  document.querySelectorAll(".theme-option").forEach(el => {
-    el.classList.remove("selected");
-  });
-
-  button.classList.add("selected");
-  localStorage.setItem(YK.theme, theme);
-}
-
-function loadSettings() {
-  document.documentElement.style.setProperty("--story-size", fontSize + "px");
-  $("fontSizeLabel").textContent = fontSize + " px";
-
-  const theme = localStorage.getItem(YK.theme) || "dark";
-  document.body.classList.remove("light", "cream", "black");
-
-  if (theme !== "dark") document.body.classList.add(theme);
-
-  document.querySelectorAll(".theme-option").forEach(el => {
-    const action = el.getAttribute("onclick") || "";
-    el.classList.toggle("selected", action.includes("'" + theme + "'"));
-  });
-}
-
-/* OKUMA İLERLEMESİ */
-
-function updateProgress() {
-  const total = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
-  $("progressBar").style.width = Math.min(100, progress) + "%";
-}
-
-function saveReadingPosition() {
-  localStorage.setItem(YK.position, window.scrollY);
-}
-
-function restoreReadingPosition() {
-  const position = Number(localStorage.getItem(YK.position)) || 0;
-
-  if (position > 0) {
-    setTimeout(() => {
-      window.scrollTo({ top: position, behavior: "instant" });
-      updateProgress();
-    }, 300);
-  }
-}
-
-/* YORUMLAR */
-
-function getComments() {
-  return readData(YK.comments, []);
-}
-
-function openComments(scope, paragraph = null) {
-  activeScope = scope;
-  activeParagraph = paragraph;
-
-  $("commentPanelTitle").textContent =
-    scope === "chapter" ? "Bölüm yorumları" : "Paragraf yorumları";
-
-  $("commentText").value = "";
-  $("commentsPanel").classList.add("active");
-  renderComments();
-}
-
-function closePanel() {
-  $("commentsPanel").classList.remove("active");
-}
-
-function matchingComments() {
-  return getComments().filter(comment =>
-    comment.scope === activeScope &&
-    (activeScope === "chapter" || comment.paragraph === activeParagraph)
-  );
-}
-
-function renderComments() {
-  const comments = matchingComments();
-  const list = $("commentList");
-
-  if (!comments.length) {
-    list.innerHTML = '<div class="empty-comments">Henüz yorum yapılmamış. İlk yorumu sen bırak.</div>';
-    return;
-  }
-
-  list.innerHTML = comments.map(comment => {
-    const replies = getComments().filter(item => item.parentId === comment.id);
-
-    return `
-      <div class="comment-item">
-        <div class="comment-meta">
-          <span class="comment-name">${escapeHTML(comment.name)}</span>
-          <span>${escapeHTML(comment.date)}</span>
-        </div>
-        <div class="comment-text">${escapeHTML(comment.text)}</div>
-        <div class="comment-buttons">
-          <button onclick="likeComment('${comment.id}')">♡ ${comment.likes || 0}</button>
-          <button onclick="replyComment('${comment.id}')">YANITLA</button>
-        </div>
-        <div class="reply-list">
-          ${replies.map(reply => `
-            <div class="comment-item">
-              <div class="comment-meta">
-                <span class="comment-name">${escapeHTML(reply.name)}</span>
-                <span>${escapeHTML(reply.date)}</span>
-              </div>
-              <div class="comment-text">${escapeHTML(reply.text)}</div>
-              <div class="comment-buttons">
-                <button onclick="likeComment('${reply.id}')">♡ ${reply.likes || 0}</button>
-              </div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
-
-$("commentForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const name = $("commentName").value.trim();
-  const text = $("commentText").value.trim();
-
-  if (!name || !text) return;
-
-  const comments = getComments();
-
-  comments.push({
-    id: Date.now().toString() + Math.random().toString(16).slice(2),
-    name,
-    text,
-    date: new Date().toLocaleDateString("tr-TR"),
-    scope: activeScope,
-    paragraph: activeParagraph,
-    parentId: null,
-    likes: 0
-  });
-
-  saveData(YK.comments, comments);
-  $("commentText").value = "";
-  renderComments();
-});
-
-function likeComment(id) {
-  const comments = getComments();
-  const comment = comments.find(item => item.id === id);
-
-  if (!comment) return;
-
-  comment.likes = (comment.likes || 0) + 1;
-  saveData(YK.comments, comments);
-  renderComments();
-}
-
-function replyComment(id) {
-  const name = prompt("Adın:");
-  if (!name || !name.trim()) return;
-
-  const text = prompt("Yanıtını yaz:");
-  if (!text || !text.trim()) return;
-
-  const comments = getComments();
-  const parent = comments.find(item => item.id === id);
-
-  if (!parent) return;
-
-  comments.push({
-    id: Date.now().toString() + Math.random().toString(16).slice(2),
-    name: name.trim(),
-    text: text.trim(),
-    date: new Date().toLocaleDateString("tr-TR"),
-    scope: parent.scope,
-    paragraph: parent.paragraph,
-    parentId: id,
-    likes: 0
-  });
-
-  saveData(YK.comments, comments);
-  renderComments();
-}
-
-/* PARAGRAF YORUMLARI */
-
-function addParagraphButtons() {
-  const paragraphs = document.querySelectorAll(
-    "#storyContent p:not(.opening-quote):not(.story-date)"
-  );
-
-  paragraphs.forEach((paragraph, index) => {
-    const wrapper = document.createElement("div");
-    wrapper.className = "paragraph-tools";
-
-    const button = document.createElement("button");
-    button.className = "paragraph-comment";
-    button.textContent = "YORUM YAP";
-    button.type = "button";
-    button.addEventListener("click", () => {
-      openComments("paragraph", index);
-    });
-
-    wrapper.appendChild(button);
-    paragraph.after(wrapper);
-  });
-}
-
-/* OY VERME */
-
-function voteBook() {
-  const alreadyVoted = localStorage.getItem(YK.vote) === "true";
-
-  if (alreadyVoted) {
-    alert("Bu kitaba zaten oy verdin.");
-    return;
-  }
-
-  localStorage.setItem(YK.vote, "true");
-  $("voteButton").classList.add("active");
-  $("voteLabel").textContent = "OY VERİLDİ";
-  alert("Oyun kaydedildi. Teşekkürler!");
-}
-
-function loadVote() {
-  if (localStorage.getItem(YK.vote) === "true") {
-    $("voteButton").classList.add("active");
-    $("voteLabel").textContent = "OY VERİLDİ";
-  }
-}
-
-/* KİTABI KAYDETME */
-
-function toggleSave() {
-  const saved = localStorage.getItem(YK.saved) === "true";
-
-  localStorage.setItem(YK.saved, saved ? "false" : "true");
-
-  updateSaveButton();
-}
-
-function updateSaveButton() {
-  const saved = localStorage.getItem(YK.saved) === "true";
-
-  $("saveButton").classList.toggle("active", saved);
-  $("saveButton").querySelector("span").textContent =
-    saved ? "KAYDEDİLDİ" : "KAYDET";
-
-  $("saveButton").firstChild.textContent = saved ? "★ " : "☆ ";
-}
-
-/* PAYLAŞ */
-
-async function shareBook() {
-  const shareData = {
-    title: "Yeraltının Kanunu | KESMİSLALİH",
-    text: "Yeraltının Kanunu — KESMİSLALİH",
-    url: window.location.href
-  };
-
-  if (navigator.share) {
-    try {
-      await navigator.share(shareData);
-    } catch (error) {
-      // Kullanıcı paylaşım ekranını kapattı.
-    }
-  } else if (navigator.clipboard) {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      alert("Kitap bağlantısı kopyalandı.");
-    } catch {
-      alert("Bağlantı kopyalanamadı.");
-    }
-  } else {
-    prompt("Kitap bağlantısı:", window.location.href);
-  }
-}
-
-/* KISAYOLLAR */
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeMenu();
-    closePanel();
-    closePopups();
-  }
-});
-
-/* SAYFA BAŞLATMA */
-
-function countLocalRead() {
-  const today = new Date().toLocaleDateString("tr-TR");
-  const reads = readData(YK.reads, {});
-
-  reads[today] = (reads[today] || 0) + 1;
-  saveData(YK.reads, reads);
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-  loadSettings();
-  loadVote();
-  updateSaveButton();
-  addParagraphButtons();
-  countLocalRead();
-  updateProgress();
-  restoreReadingPosition();
-});
-</script>
-
-</body>
-</html>
